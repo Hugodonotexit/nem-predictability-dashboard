@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEM Predictability</title>
+  <meta name="description" content="Solar and wind resource, forecast error and predictability for NEM solar sites, with modelled $ lost from missed predictions.">
+  <meta name="theme-color" content="#040a18" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081227'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f5be3a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply saved theme before first paint to avoid a flash.
+    try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="13" r="6" class="logo-sun"/>
+        <path d="M3 22c4-4 7.5-4 11 0s7.5 4 11 0 4-2.4 4-2.4" class="logo-wave"/>
+        <path d="M3 27c4-4 7.5-4 11 0s7.5 4 11 0 4-2.4 4-2.4" class="logo-wave logo-wave-2"/>
+      </svg>
+      <div class="brand-text">
+        <h1>NEM Predictability</h1>
+        <p>Solar forecast performance</p>
+      </div>
+      <span class="pill" id="sample-pill" hidden>Sample data</span>
+    </div>
+    <div class="topbar-controls">
+      <label class="field">
+        <span>Region</span>
+        <select id="region-select"></select>
+      </label>
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="date-input">
+      </label>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Controls">
+      <section class="panel">
+        <h2>Site metric</h2>
+        <div id="metric-options" class="choice-list" role="radiogroup" aria-label="Site metric"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Weather layer</h2>
+        <div id="weather-options" class="segmented" role="radiogroup" aria-label="Weather layer"></div>
+        <label class="switch">
+          <input type="checkbox" id="heat-toggle" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Heatmap glow around sites</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 id="heat-title">By hour</h2>
+        <div id="heat-grid" class="heat-grid"></div>
+      </section>
+
+      <section class="panel panel-grow">
+        <h2>Sites <span class="count" id="site-count"></span><span class="h2-aside" id="table-time"></span></h2>
+        <div class="table-wrap">
+          <table class="site-table">
+            <thead>
+              <tr>
+                <th scope="col">Site</th>
+                <th scope="col" class="num" id="metric-col-head">Value</th>
+              </tr>
+            </thead>
+            <tbody id="site-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="Map of NEM solar sites"></div>
+        <div class="legend glass" id="legend"></div>
+
+        <aside id="detail" class="detail glass" hidden aria-live="polite">
+          <button type="button" class="icon-btn detail-close" id="detail-close" aria-label="Close details">&times;</button>
+          <div id="detail-body"></div>
+        </aside>
+
+        <div class="timeline glass" id="timeline"></div>
+      </div>
+
+      <p class="footnote" id="data-note"></p>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

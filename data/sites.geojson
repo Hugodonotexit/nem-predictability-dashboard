@@ -1,0 +1,657 @@
+{
+  "type": "FeatureCollection",
+  "meta": {
+    "sample": true,
+    "note": "Sample data: placeholder sites and synthetic weather, forecasts and prices. Not real NEM generators or results."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.95,
+          -27.537
+        ]
+      },
+      "properties": {
+        "id": "qld-01",
+        "name": "Sample Solar QLD-01",
+        "duid": "SAMPQ01",
+        "region": "QLD1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.982,
+          -27.248
+        ]
+      },
+      "properties": {
+        "id": "qld-02",
+        "name": "Sample Solar QLD-02",
+        "duid": "SAMPQ02",
+        "region": "QLD1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.312,
+          -27.523
+        ]
+      },
+      "properties": {
+        "id": "qld-03",
+        "name": "Sample Solar QLD-03",
+        "duid": "SAMPQ03",
+        "region": "QLD1",
+        "capacity_mw": 110,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.147,
+          -27.697
+        ]
+      },
+      "properties": {
+        "id": "qld-04",
+        "name": "Sample Solar QLD-04",
+        "duid": "SAMPQ04",
+        "region": "QLD1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.348,
+          -22.884
+        ]
+      },
+      "properties": {
+        "id": "qld-05",
+        "name": "Sample Solar QLD-05",
+        "duid": "SAMPQ05",
+        "region": "QLD1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.829,
+          -22.882
+        ]
+      },
+      "properties": {
+        "id": "qld-06",
+        "name": "Sample Solar QLD-06",
+        "duid": "SAMPQ06",
+        "region": "QLD1",
+        "capacity_mw": 50,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.802,
+          -20.035
+        ]
+      },
+      "properties": {
+        "id": "qld-07",
+        "name": "Sample Solar QLD-07",
+        "duid": "SAMPQ07",
+        "region": "QLD1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.038,
+          -20.215
+        ]
+      },
+      "properties": {
+        "id": "qld-08",
+        "name": "Sample Solar QLD-08",
+        "duid": "SAMPQ08",
+        "region": "QLD1",
+        "capacity_mw": 75,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.865,
+          -19.993
+        ]
+      },
+      "properties": {
+        "id": "qld-09",
+        "name": "Sample Solar QLD-09",
+        "duid": "SAMPQ09",
+        "region": "QLD1",
+        "capacity_mw": 50,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          148.085,
+          -23.547
+        ]
+      },
+      "properties": {
+        "id": "qld-10",
+        "name": "Sample Solar QLD-10",
+        "duid": "SAMPQ10",
+        "region": "QLD1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          147.959,
+          -23.681
+        ]
+      },
+      "properties": {
+        "id": "qld-11",
+        "name": "Sample Solar QLD-11",
+        "duid": "SAMPQ11",
+        "region": "QLD1",
+        "capacity_mw": 250,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.915,
+          -25.882
+        ]
+      },
+      "properties": {
+        "id": "qld-12",
+        "name": "Sample Solar QLD-12",
+        "duid": "SAMPQ12",
+        "region": "QLD1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          152.221,
+          -25.726
+        ]
+      },
+      "properties": {
+        "id": "qld-13",
+        "name": "Sample Solar QLD-13",
+        "duid": "SAMPQ13",
+        "region": "QLD1",
+        "capacity_mw": 250,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.463,
+          -29.248
+        ]
+      },
+      "properties": {
+        "id": "nsw-01",
+        "name": "Sample Solar NSW-01",
+        "duid": "SAMPN01",
+        "region": "NSW1",
+        "capacity_mw": 200,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.114,
+          -29.549
+        ]
+      },
+      "properties": {
+        "id": "nsw-02",
+        "name": "Sample Solar NSW-02",
+        "duid": "SAMPN02",
+        "region": "NSW1",
+        "capacity_mw": 75,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.01,
+          -29.086
+        ]
+      },
+      "properties": {
+        "id": "nsw-03",
+        "name": "Sample Solar NSW-03",
+        "duid": "SAMPN03",
+        "region": "NSW1",
+        "capacity_mw": 200,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.25,
+          -32.29
+        ]
+      },
+      "properties": {
+        "id": "nsw-04",
+        "name": "Sample Solar NSW-04",
+        "duid": "SAMPN04",
+        "region": "NSW1",
+        "capacity_mw": 110,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          148.729,
+          -32.419
+        ]
+      },
+      "properties": {
+        "id": "nsw-05",
+        "name": "Sample Solar NSW-05",
+        "duid": "SAMPN05",
+        "region": "NSW1",
+        "capacity_mw": 50,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          149.216,
+          -32.268
+        ]
+      },
+      "properties": {
+        "id": "nsw-06",
+        "name": "Sample Solar NSW-06",
+        "duid": "SAMPN06",
+        "region": "NSW1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.162,
+          -34.749
+        ]
+      },
+      "properties": {
+        "id": "nsw-07",
+        "name": "Sample Solar NSW-07",
+        "duid": "SAMPN07",
+        "region": "NSW1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.216,
+          -34.365
+        ]
+      },
+      "properties": {
+        "id": "nsw-08",
+        "name": "Sample Solar NSW-08",
+        "duid": "SAMPN08",
+        "region": "NSW1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.907,
+          -34.153
+        ]
+      },
+      "properties": {
+        "id": "nsw-09",
+        "name": "Sample Solar NSW-09",
+        "duid": "SAMPN09",
+        "region": "NSW1",
+        "capacity_mw": 110,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.899,
+          -31.551
+        ]
+      },
+      "properties": {
+        "id": "nsw-10",
+        "name": "Sample Solar NSW-10",
+        "duid": "SAMPN10",
+        "region": "NSW1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.518,
+          -30.595
+        ]
+      },
+      "properties": {
+        "id": "nsw-11",
+        "name": "Sample Solar NSW-11",
+        "duid": "SAMPN11",
+        "region": "NSW1",
+        "capacity_mw": 75,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          150.984,
+          -30.914
+        ]
+      },
+      "properties": {
+        "id": "nsw-12",
+        "name": "Sample Solar NSW-12",
+        "duid": "SAMPN12",
+        "region": "NSW1",
+        "capacity_mw": 200,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.826,
+          -34.504
+        ]
+      },
+      "properties": {
+        "id": "vic-01",
+        "name": "Sample Solar VIC-01",
+        "duid": "SAMPV01",
+        "region": "VIC1",
+        "capacity_mw": 110,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.014,
+          -34.419
+        ]
+      },
+      "properties": {
+        "id": "vic-02",
+        "name": "Sample Solar VIC-02",
+        "duid": "SAMPV02",
+        "region": "VIC1",
+        "capacity_mw": 50,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.015,
+          -34.628
+        ]
+      },
+      "properties": {
+        "id": "vic-03",
+        "name": "Sample Solar VIC-03",
+        "duid": "SAMPV03",
+        "region": "VIC1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.736,
+          -35.403
+        ]
+      },
+      "properties": {
+        "id": "vic-04",
+        "name": "Sample Solar VIC-04",
+        "duid": "SAMPV04",
+        "region": "VIC1",
+        "capacity_mw": 50,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          144.036,
+          -35.354
+        ]
+      },
+      "properties": {
+        "id": "vic-05",
+        "name": "Sample Solar VIC-05",
+        "duid": "SAMPV05",
+        "region": "VIC1",
+        "capacity_mw": 200,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.446,
+          -36.291
+        ]
+      },
+      "properties": {
+        "id": "vic-06",
+        "name": "Sample Solar VIC-06",
+        "duid": "SAMPV06",
+        "region": "VIC1",
+        "capacity_mw": 250,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.502,
+          -36.198
+        ]
+      },
+      "properties": {
+        "id": "vic-07",
+        "name": "Sample Solar VIC-07",
+        "duid": "SAMPV07",
+        "region": "VIC1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.923,
+          -32.77
+        ]
+      },
+      "properties": {
+        "id": "sa-01",
+        "name": "Sample Solar SA-01",
+        "duid": "SAMPS01",
+        "region": "SA1",
+        "capacity_mw": 250,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.949,
+          -32.313
+        ]
+      },
+      "properties": {
+        "id": "sa-02",
+        "name": "Sample Solar SA-02",
+        "duid": "SAMPS02",
+        "region": "SA1",
+        "capacity_mw": 75,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.662,
+          -34.077
+        ]
+      },
+      "properties": {
+        "id": "sa-03",
+        "name": "Sample Solar SA-03",
+        "duid": "SAMPS03",
+        "region": "SA1",
+        "capacity_mw": 150,
+        "technology": "solar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.752,
+          -34.171
+        ]
+      },
+      "properties": {
+        "id": "sa-04",
+        "name": "Sample Solar SA-04",
+        "duid": "SAMPS04",
+        "region": "SA1",
+        "capacity_mw": 100,
+        "technology": "solar"
+      }
+    }
+  ]
+}
