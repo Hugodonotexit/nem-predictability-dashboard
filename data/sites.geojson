@@ -1,657 +1,3745 @@
 {
-  "type": "FeatureCollection",
-  "meta": {
-    "sample": true,
-    "note": "Sample data: placeholder sites and synthetic weather, forecasts and prices. Not real NEM generators or results."
+ "type": "FeatureCollection",
+ "meta": {
+  "source": "AEMO MMS registration data (2026-10); locations from Geoscience Australia Major Power Stations, OpenStreetMap and Open Electricity",
+  "built": "2026-12-09",
+  "units": 190,
+  "unlocated": [
+   {
+    "duid": "BOMENSF1",
+    "name": "Bomen Solar Farm",
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 100.0
+   },
+   {
+    "duid": "BRDDSF01",
+    "name": "Broadsound Energy Park",
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 296.0
+   },
+   {
+    "duid": "BUSF1",
+    "name": "Bundaberg Solar Farm",
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 78.0
+   },
+   {
+    "duid": "CLRKCWF1",
+    "name": "Clarke Creek Wind Farm",
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 338.0
+   },
+   {
+    "duid": "CLRKCWF2",
+    "name": "Clarke Creek Wind Farm",
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 101.0
+   },
+   {
+    "duid": "CROOKWF3",
+    "name": "Crookwell 3 Wind Farm",
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 56.0
+   },
+   {
+    "duid": "CRWARP1",
+    "name": "Carwarp Solar Farm",
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 150.0
+   },
+   {
+    "duid": "CUSF1",
+    "name": "Culcairn Solar Farm",
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 350.0
+   },
+   {
+    "duid": "GESF1",
+    "name": "Glenellen Solar Farm",
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 200.0
+   },
+   {
+    "duid": "GUSF1",
+    "name": "Gunsynd Solar Farm",
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 94.0
+   },
+   {
+    "duid": "HD1WF1",
+    "name": "Hawkesdale Wind Farm",
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 89.0
+   },
+   {
+    "duid": "HREPSF1",
+    "name": "Horsham Renewable Energy Park",
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 119.0
+   },
+   {
+    "duid": "LANCSF1",
+    "name": "Lancaster Solar Farm",
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 80.0
+   },
+   {
+    "duid": "MULWASF1",
+    "name": "Mulwala Solar Farm",
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 25.0
+   },
+   {
+    "duid": "UWF1",
+    "name": "Uungula Wind Farm",
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 400.0
+   },
+   {
+    "duid": "WAMBOWF1",
+    "name": "Wambo Wind Farm 1",
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 245.0
+   },
+   {
+    "duid": "WAMBOWF2",
+    "name": "Wambo Wind Farm 2",
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 247.0
+   }
+  ],
+  "note": "Semi-scheduled solar and wind units in the NEM. Units sharing a location and fuel are one site."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.60976,
+     -34.91537
+    ]
+   },
+   "properties": {
+    "id": "avlsf",
+    "name": "Avonlie Solar Farm",
+    "duid": "AVLSF1",
+    "duids": [
+     "AVLSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 190,
+    "located_by": "ga"
+   }
   },
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          150.95,
-          -27.537
-        ]
-      },
-      "properties": {
-        "id": "qld-01",
-        "name": "Sample Solar QLD-01",
-        "duid": "SAMPQ01",
-        "region": "QLD1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          150.982,
-          -27.248
-        ]
-      },
-      "properties": {
-        "id": "qld-02",
-        "name": "Sample Solar QLD-02",
-        "duid": "SAMPQ02",
-        "region": "QLD1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          151.312,
-          -27.523
-        ]
-      },
-      "properties": {
-        "id": "qld-03",
-        "name": "Sample Solar QLD-03",
-        "duid": "SAMPQ03",
-        "region": "QLD1",
-        "capacity_mw": 110,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          151.147,
-          -27.697
-        ]
-      },
-      "properties": {
-        "id": "qld-04",
-        "name": "Sample Solar QLD-04",
-        "duid": "SAMPQ04",
-        "region": "QLD1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          147.348,
-          -22.884
-        ]
-      },
-      "properties": {
-        "id": "qld-05",
-        "name": "Sample Solar QLD-05",
-        "duid": "SAMPQ05",
-        "region": "QLD1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          147.829,
-          -22.882
-        ]
-      },
-      "properties": {
-        "id": "qld-06",
-        "name": "Sample Solar QLD-06",
-        "duid": "SAMPQ06",
-        "region": "QLD1",
-        "capacity_mw": 50,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          146.802,
-          -20.035
-        ]
-      },
-      "properties": {
-        "id": "qld-07",
-        "name": "Sample Solar QLD-07",
-        "duid": "SAMPQ07",
-        "region": "QLD1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          147.038,
-          -20.215
-        ]
-      },
-      "properties": {
-        "id": "qld-08",
-        "name": "Sample Solar QLD-08",
-        "duid": "SAMPQ08",
-        "region": "QLD1",
-        "capacity_mw": 75,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          146.865,
-          -19.993
-        ]
-      },
-      "properties": {
-        "id": "qld-09",
-        "name": "Sample Solar QLD-09",
-        "duid": "SAMPQ09",
-        "region": "QLD1",
-        "capacity_mw": 50,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          148.085,
-          -23.547
-        ]
-      },
-      "properties": {
-        "id": "qld-10",
-        "name": "Sample Solar QLD-10",
-        "duid": "SAMPQ10",
-        "region": "QLD1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          147.959,
-          -23.681
-        ]
-      },
-      "properties": {
-        "id": "qld-11",
-        "name": "Sample Solar QLD-11",
-        "duid": "SAMPQ11",
-        "region": "QLD1",
-        "capacity_mw": 250,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          151.915,
-          -25.882
-        ]
-      },
-      "properties": {
-        "id": "qld-12",
-        "name": "Sample Solar QLD-12",
-        "duid": "SAMPQ12",
-        "region": "QLD1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          152.221,
-          -25.726
-        ]
-      },
-      "properties": {
-        "id": "qld-13",
-        "name": "Sample Solar QLD-13",
-        "duid": "SAMPQ13",
-        "region": "QLD1",
-        "capacity_mw": 250,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          149.463,
-          -29.248
-        ]
-      },
-      "properties": {
-        "id": "nsw-01",
-        "name": "Sample Solar NSW-01",
-        "duid": "SAMPN01",
-        "region": "NSW1",
-        "capacity_mw": 200,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          150.114,
-          -29.549
-        ]
-      },
-      "properties": {
-        "id": "nsw-02",
-        "name": "Sample Solar NSW-02",
-        "duid": "SAMPN02",
-        "region": "NSW1",
-        "capacity_mw": 75,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          150.01,
-          -29.086
-        ]
-      },
-      "properties": {
-        "id": "nsw-03",
-        "name": "Sample Solar NSW-03",
-        "duid": "SAMPN03",
-        "region": "NSW1",
-        "capacity_mw": 200,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          149.25,
-          -32.29
-        ]
-      },
-      "properties": {
-        "id": "nsw-04",
-        "name": "Sample Solar NSW-04",
-        "duid": "SAMPN04",
-        "region": "NSW1",
-        "capacity_mw": 110,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          148.729,
-          -32.419
-        ]
-      },
-      "properties": {
-        "id": "nsw-05",
-        "name": "Sample Solar NSW-05",
-        "duid": "SAMPN05",
-        "region": "NSW1",
-        "capacity_mw": 50,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          149.216,
-          -32.268
-        ]
-      },
-      "properties": {
-        "id": "nsw-06",
-        "name": "Sample Solar NSW-06",
-        "duid": "SAMPN06",
-        "region": "NSW1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          146.162,
-          -34.749
-        ]
-      },
-      "properties": {
-        "id": "nsw-07",
-        "name": "Sample Solar NSW-07",
-        "duid": "SAMPN07",
-        "region": "NSW1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          146.216,
-          -34.365
-        ]
-      },
-      "properties": {
-        "id": "nsw-08",
-        "name": "Sample Solar NSW-08",
-        "duid": "SAMPN08",
-        "region": "NSW1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          145.907,
-          -34.153
-        ]
-      },
-      "properties": {
-        "id": "nsw-09",
-        "name": "Sample Solar NSW-09",
-        "duid": "SAMPN09",
-        "region": "NSW1",
-        "capacity_mw": 110,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          141.899,
-          -31.551
-        ]
-      },
-      "properties": {
-        "id": "nsw-10",
-        "name": "Sample Solar NSW-10",
-        "duid": "SAMPN10",
-        "region": "NSW1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          151.518,
-          -30.595
-        ]
-      },
-      "properties": {
-        "id": "nsw-11",
-        "name": "Sample Solar NSW-11",
-        "duid": "SAMPN11",
-        "region": "NSW1",
-        "capacity_mw": 75,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          150.984,
-          -30.914
-        ]
-      },
-      "properties": {
-        "id": "nsw-12",
-        "name": "Sample Solar NSW-12",
-        "duid": "SAMPN12",
-        "region": "NSW1",
-        "capacity_mw": 200,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          141.826,
-          -34.504
-        ]
-      },
-      "properties": {
-        "id": "vic-01",
-        "name": "Sample Solar VIC-01",
-        "duid": "SAMPV01",
-        "region": "VIC1",
-        "capacity_mw": 110,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          142.014,
-          -34.419
-        ]
-      },
-      "properties": {
-        "id": "vic-02",
-        "name": "Sample Solar VIC-02",
-        "duid": "SAMPV02",
-        "region": "VIC1",
-        "capacity_mw": 50,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          142.015,
-          -34.628
-        ]
-      },
-      "properties": {
-        "id": "vic-03",
-        "name": "Sample Solar VIC-03",
-        "duid": "SAMPV03",
-        "region": "VIC1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          143.736,
-          -35.403
-        ]
-      },
-      "properties": {
-        "id": "vic-04",
-        "name": "Sample Solar VIC-04",
-        "duid": "SAMPV04",
-        "region": "VIC1",
-        "capacity_mw": 50,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          144.036,
-          -35.354
-        ]
-      },
-      "properties": {
-        "id": "vic-05",
-        "name": "Sample Solar VIC-05",
-        "duid": "SAMPV05",
-        "region": "VIC1",
-        "capacity_mw": 200,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          145.446,
-          -36.291
-        ]
-      },
-      "properties": {
-        "id": "vic-06",
-        "name": "Sample Solar VIC-06",
-        "duid": "SAMPV06",
-        "region": "VIC1",
-        "capacity_mw": 250,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          145.502,
-          -36.198
-        ]
-      },
-      "properties": {
-        "id": "vic-07",
-        "name": "Sample Solar VIC-07",
-        "duid": "SAMPV07",
-        "region": "VIC1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          137.923,
-          -32.77
-        ]
-      },
-      "properties": {
-        "id": "sa-01",
-        "name": "Sample Solar SA-01",
-        "duid": "SAMPS01",
-        "region": "SA1",
-        "capacity_mw": 250,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          137.949,
-          -32.313
-        ]
-      },
-      "properties": {
-        "id": "sa-02",
-        "name": "Sample Solar SA-02",
-        "duid": "SAMPS02",
-        "region": "SA1",
-        "capacity_mw": 75,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.662,
-          -34.077
-        ]
-      },
-      "properties": {
-        "id": "sa-03",
-        "name": "Sample Solar SA-03",
-        "duid": "SAMPS03",
-        "region": "SA1",
-        "capacity_mw": 150,
-        "technology": "solar"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.752,
-          -34.171
-        ]
-      },
-      "properties": {
-        "id": "sa-04",
-        "name": "Sample Solar SA-04",
-        "duid": "SAMPS04",
-        "region": "SA1",
-        "capacity_mw": 100,
-        "technology": "solar"
-      }
-    }
-  ]
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.82924,
+     -34.56491
+    ]
+   },
+   "properties": {
+    "id": "bangowf",
+    "name": "Bango Wind Farm",
+    "duid": "BANGOWF1 + BANGOWF2",
+    "duids": [
+     "BANGOWF1",
+     "BANGOWF2"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 237,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.461,
+     -32.34838
+    ]
+   },
+   "properties": {
+    "id": "berylsf",
+    "name": "Beryl Solar Farm",
+    "duid": "BERYLSF1",
+    "duids": [
+     "BERYLSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 87,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.12673,
+     -36.5763
+    ]
+   },
+   "properties": {
+    "id": "bocorock",
+    "name": "Boco Rock Wind Farm",
+    "duid": "BOCORWF1",
+    "duids": [
+     "BOCORWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 113,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.0998,
+     -32.41459
+    ]
+   },
+   "properties": {
+    "id": "bodwf",
+    "name": "Bodangora Wind Farm",
+    "duid": "BODWF1",
+    "duids": [
+     "BODWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 111,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.39155,
+     -31.98669
+    ]
+   },
+   "properties": {
+    "id": "brokenh",
+    "name": "Broken Hill Solar Plant",
+    "duid": "BROKENH1",
+    "duids": [
+     "BROKENH1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 53,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.9534,
+     -34.74343
+    ]
+   },
+   "properties": {
+    "id": "coleasf",
+    "name": "Coleambally Solar Farm",
+    "duid": "COLEASF1",
+    "duids": [
+     "COLEASF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 150,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.3968,
+     -34.82388
+    ]
+   },
+   "properties": {
+    "id": "collecwf",
+    "name": "Collector Wind Farm",
+    "duid": "COLWF01",
+    "duids": [
+     "COLWF01"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 219,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.36146,
+     -35.98629
+    ]
+   },
+   "properties": {
+    "id": "crwasf",
+    "name": "Corowa Solar Farm",
+    "duid": "CRWASF1",
+    "duids": [
+     "CRWASF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 30,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.58925,
+     -34.54768
+    ]
+   },
+   "properties": {
+    "id": "crookwf2",
+    "name": "Crookwell 2 Wind Farm",
+    "duid": "CROOKWF2",
+    "duids": [
+     "CROOKWF2"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 91,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.6774,
+     -32.91024
+    ]
+   },
+   "properties": {
+    "id": "crurwf",
+    "name": "Crudine Ridge Wind Farm",
+    "duid": "CRURWF1",
+    "duids": [
+     "CRURWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 138,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.03576,
+     -34.64481
+    ]
+   },
+   "properties": {
+    "id": "darlsf",
+    "name": "Darlington Point Solar Farm",
+    "duid": "DARLSF1",
+    "duids": [
+     "DARLSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 275,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.50864,
+     -35.64421
+    ]
+   },
+   "properties": {
+    "id": "finleysf",
+    "name": "Finely Solar Farm",
+    "duid": "FINLYSF1",
+    "duids": [
+     "FINLYSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 133,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.08264,
+     -33.55311
+    ]
+   },
+   "properties": {
+    "id": "flycrkwf",
+    "name": "Flyers Creek Wind Farm",
+    "duid": "FLYCRKWF",
+    "duids": [
+     "FLYCRKWF"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 140,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.09058,
+     -33.11
+    ]
+   },
+   "properties": {
+    "id": "goonsf",
+    "name": "Goonumbla Solar Farm",
+    "duid": "GOONSF1",
+    "duids": [
+     "GOONSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 69,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.45855,
+     -34.62451
+    ]
+   },
+   "properties": {
+    "id": "gullrgwf",
+    "name": "Gullen Range Wind Farm (solar)",
+    "duid": "GULLRSF1",
+    "duids": [
+     "GULLRSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 10,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.45975,
+     -34.6149
+    ]
+   },
+   "properties": {
+    "id": "gullrgwf-2",
+    "name": "Gullen Range Wind Farm",
+    "duid": "GULLRWF1 + GULLRWF2",
+    "duids": [
+     "GULLRWF1",
+     "GULLRWF2"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 268,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.34318,
+     -30.95121
+    ]
+   },
+   "properties": {
+    "id": "gnndhsf",
+    "name": "Gunnedah Solar Farm",
+    "duid": "GNNDHSF1",
+    "duids": [
+     "GNNDHSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 110,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.3834,
+     -34.6971
+    ]
+   },
+   "properties": {
+    "id": "gunning",
+    "name": "Gunning Wind Farm",
+    "duid": "GUNNING1",
+    "duids": [
+     "GUNNING1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 47,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.52239,
+     -33.53401
+    ]
+   },
+   "properties": {
+    "id": "hillstn",
+    "name": "Hillston Sun Farm",
+    "duid": "HILLSTN1",
+    "duids": [
+     "HILLSTN1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 85,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.6444,
+     -33.40554
+    ]
+   },
+   "properties": {
+    "id": "jemalng",
+    "name": "Jemalong Solar Project",
+    "duid": "JEMALNG1",
+    "duids": [
+     "JEMALNG1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 50,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.5721,
+     -34.81124
+    ]
+   },
+   "properties": {
+    "id": "juneesf",
+    "name": "Junee Solar Farm",
+    "duid": "JUNEESF1",
+    "duids": [
+     "JUNEESF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 30,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.51436,
+     -34.77157
+    ]
+   },
+   "properties": {
+    "id": "limosf1",
+    "name": "Limondale Solar Farm",
+    "duid": "LIMOSF11 + LIMOSF21",
+    "duids": [
+     "LIMOSF11",
+     "LIMOSF21"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 249,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.71804,
+     -33.17327
+    ]
+   },
+   "properties": {
+    "id": "manslr",
+    "name": "Manildra Solar Farm",
+    "duid": "MANSLR1",
+    "duids": [
+     "MANSLR1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 46,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.84887,
+     -30.51927
+    ]
+   },
+   "properties": {
+    "id": "metzsf",
+    "name": "Metz Solar Farm",
+    "duid": "METZSF1",
+    "duids": [
+     "METZSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 115,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.9122,
+     -33.08981
+    ]
+   },
+   "properties": {
+    "id": "molngsf",
+    "name": "Molong Solar Farm",
+    "duid": "MOLNGSF1",
+    "duids": [
+     "MOLNGSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 30,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.86074,
+     -29.57239
+    ]
+   },
+   "properties": {
+    "id": "moreesf",
+    "name": "Moree Solar Farm",
+    "duid": "MOREESF1",
+    "duids": [
+     "MOREESF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 56,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.71,
+     -31.8251
+    ]
+   },
+   "properties": {
+    "id": "neversf",
+    "name": "Nevertire Solar Farm",
+    "duid": "NEVERSF1",
+    "duids": [
+     "NEVERSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 105,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.61779,
+     -30.62543
+    ]
+   },
+   "properties": {
+    "id": "newengsf",
+    "name": "New England Solar Farm",
+    "duid": "NEWENSF1 + NEWENSF2",
+    "duids": [
+     "NEWENSF1",
+     "NEWENSF2"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 400,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.08536,
+     -31.55273
+    ]
+   },
+   "properties": {
+    "id": "nyngan",
+    "name": "Nyngan Solar Plant",
+    "duid": "NYNGAN1",
+    "duids": [
+     "NYNGAN1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 102,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.075,
+     -33.10272
+    ]
+   },
+   "properties": {
+    "id": "psf",
+    "name": "Parkes Solar Farm",
+    "duid": "PARSF1",
+    "duids": [
+     "PARSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 50,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.09029,
+     -33.0796
+    ]
+   },
+   "properties": {
+    "id": "quornpsh",
+    "name": "Quorn Park Solar Hybrid",
+    "duid": "QPSFB1",
+    "duids": [
+     "QPSFB1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 80,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.0106,
+     -34.76893
+    ]
+   },
+   "properties": {
+    "id": "ryepark",
+    "name": "Rye Park Renewable Energy",
+    "duid": "RYEPARK1",
+    "duids": [
+     "RYEPARK1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 384,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.41195,
+     -29.69971
+    ]
+   },
+   "properties": {
+    "id": "saphwf1",
+    "name": "Sapphire Wind Farm",
+    "duid": "SAPHWF1",
+    "duids": [
+     "SAPHWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 270,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.55476,
+     -34.60329
+    ]
+   },
+   "properties": {
+    "id": "sebsf",
+    "name": "Sebastopol Solar Farm",
+    "duid": "SEBSF1",
+    "duids": [
+     "SEBSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 90,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.26848,
+     -31.80657
+    ]
+   },
+   "properties": {
+    "id": "stwf",
+    "name": "Silverton Wind Farm",
+    "duid": "STWF1",
+    "duids": [
+     "STWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 198,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.57884,
+     -32.24598
+    ]
+   },
+   "properties": {
+    "id": "stubbsf1",
+    "name": "Stubbo Solar Farm",
+    "duid": "STUBSF1 + STUBSF2",
+    "duids": [
+     "STUBSF1",
+     "STUBSF2"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 400,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.51228,
+     -34.79344
+    ]
+   },
+   "properties": {
+    "id": "sunrsf",
+    "name": "Sunraysia Solar Farm",
+    "duid": "SUNRSF1",
+    "duids": [
+     "SUNRSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 200,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.82145,
+     -32.57927
+    ]
+   },
+   "properties": {
+    "id": "suntpsf",
+    "name": "Suntop Solar Farm",
+    "duid": "SUNTPSF1",
+    "duids": [
+     "SUNTPSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 150,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.86519,
+     -34.43143
+    ]
+   },
+   "properties": {
+    "id": "taralga",
+    "name": "Taralga Wind Farm",
+    "duid": "TARALGA1",
+    "duids": [
+     "TARALGA1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 106,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.43823,
+     -35.06908
+    ]
+   },
+   "properties": {
+    "id": "waggnsf",
+    "name": "Wagga North Solar Farm",
+    "duid": "WAGGNSF1",
+    "duids": [
+     "WAGGNSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 48,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.94594,
+     -35.7387
+    ]
+   },
+   "properties": {
+    "id": "wlwlsf1",
+    "name": "Walla Walla Solar Farm",
+    "duid": "WLWLSF1 + WLWLSF2",
+    "duids": [
+     "WLWLSF1",
+     "WLWLSF2"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 300,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.95745,
+     -32.49664
+    ]
+   },
+   "properties": {
+    "id": "wellnth",
+    "name": "Wellington North Solar Farm",
+    "duid": "WELNSF1",
+    "duids": [
+     "WELNSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 330,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.95526,
+     -32.51548
+    ]
+   },
+   "properties": {
+    "id": "wellinsf",
+    "name": "Wellington Solar Farm",
+    "duid": "WELLSF1",
+    "duids": [
+     "WELLSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 170,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.33646,
+     -33.80944
+    ]
+   },
+   "properties": {
+    "id": "wstwysf",
+    "name": "West Wyalong Solar Farm",
+    "duid": "WSTWYSF1 + WYASF1",
+    "duids": [
+     "WSTWYSF1",
+     "WYASF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 143,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.55308,
+     -29.76425
+    ]
+   },
+   "properties": {
+    "id": "wrsf1",
+    "name": "White Rock Solar Farm",
+    "duid": "WRSF1",
+    "duids": [
+     "WRSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 20,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.55355,
+     -29.76475
+    ]
+   },
+   "properties": {
+    "id": "wrwf1",
+    "name": "White Rock Wind Farm",
+    "duid": "WRWF1",
+    "duids": [
+     "WRWF1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 172,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.94255,
+     -32.40839
+    ]
+   },
+   "properties": {
+    "id": "wolarsf",
+    "name": "Wollar Solar Farm",
+    "duid": "WOLARSF1",
+    "duids": [
+     "WOLARSF1"
+    ],
+    "region": "NSW1",
+    "fuel": "solar",
+    "capacity_mw": 280,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.57161,
+     -35.08605
+    ]
+   },
+   "properties": {
+    "id": "woodlwn",
+    "name": "Woodlawn Wind Farm",
+    "duid": "WOODLWN1",
+    "duids": [
+     "WOODLWN1"
+    ],
+    "region": "NSW1",
+    "fuel": "wind",
+    "capacity_mw": 48,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.05812,
+     -23.81418
+    ]
+   },
+   "properties": {
+    "id": "aldgasf",
+    "name": "Aldoga Solar Farm",
+    "duid": "ALDGASF1",
+    "duids": [
+     "ALDGASF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 387,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.50322,
+     -26.69217
+    ]
+   },
+   "properties": {
+    "id": "bluegsf",
+    "name": "Bluegrass Hybrid",
+    "duid": "BLUEGSF1",
+    "duids": [
+     "BLUEGSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 148,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     152.40504,
+     -25.29275
+    ]
+   },
+   "properties": {
+    "id": "childsf",
+    "name": "Childers Solar Farm",
+    "duid": "CHILDSF1",
+    "duids": [
+     "CHILDSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 56,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.21055,
+     -19.83976
+    ]
+   },
+   "properties": {
+    "id": "claresf",
+    "name": "Clare Solar Farm",
+    "duid": "CLARESF1",
+    "duids": [
+     "CLARESF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 100,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.58553,
+     -22.84463
+    ]
+   },
+   "properties": {
+    "id": "clermsf",
+    "name": "Clermont Solar Farm",
+    "duid": "CLERMSF1",
+    "duids": [
+     "CLERMSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 75,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.80745,
+     -20.54107
+    ]
+   },
+   "properties": {
+    "id": "cspvps",
+    "name": "Collinsville Solar PV Power Station",
+    "duid": "CSPVPS1",
+    "duids": [
+     "CSPVPS1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 40,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.28236,
+     -26.63588
+    ]
+   },
+   "properties": {
+    "id": "columsf",
+    "name": "Columboola Solar Farm",
+    "duid": "COLUMSF1",
+    "duids": [
+     "COLUMSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 162,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.47486,
+     -26.7337
+    ]
+   },
+   "properties": {
+    "id": "coopgwf",
+    "name": "Coopers Gap Wind Farm",
+    "duid": "COOPGWF1",
+    "duids": [
+     "COOPGWF1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 440,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.89392,
+     -27.12061
+    ]
+   },
+   "properties": {
+    "id": "ddsf",
+    "name": "Darling Downs Solar Farm",
+    "duid": "DDSF1",
+    "duids": [
+     "DDSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 108,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.77095,
+     -20.4936
+    ]
+   },
+   "properties": {
+    "id": "daydsf",
+    "name": "Daydream Solar Farm",
+    "duid": "DAYDSF1",
+    "duids": [
+     "DAYDSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 150,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.86602,
+     -26.63205
+    ]
+   },
+   "properties": {
+    "id": "dulawf1",
+    "name": "Dulacca Wind Farm",
+    "duid": "DULAWF1",
+    "duids": [
+     "DULAWF1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 173,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.58215,
+     -26.9314
+    ]
+   },
+   "properties": {
+    "id": "edenvsf",
+    "name": "Edenvale Solar Park",
+    "duid": "EDENVSF1",
+    "duids": [
+     "EDENVSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 146,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.13472,
+     -23.50835
+    ]
+   },
+   "properties": {
+    "id": "emerasf",
+    "name": "Emerald Solar Park",
+    "duid": "EMERASF1",
+    "duids": [
+     "EMERASF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 72,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.76437,
+     -26.2691
+    ]
+   },
+   "properties": {
+    "id": "gangarri",
+    "name": "Gangarri Solar Farm",
+    "duid": "GANGARR1",
+    "duids": [
+     "GANGARR1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 120,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.76709,
+     -20.50481
+    ]
+   },
+   "properties": {
+    "id": "hamisf",
+    "name": "Hamilton Solar Farm",
+    "duid": "HAMISF1",
+    "duids": [
+     "HAMISF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 56,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.04897,
+     -19.74257
+    ]
+   },
+   "properties": {
+    "id": "haught1",
+    "name": "Haughton Solar Farm Stage 1, Units 1-81",
+    "duid": "HAUGHT11",
+    "duids": [
+     "HAUGHT11"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 100,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.76259,
+     -20.48727
+    ]
+   },
+   "properties": {
+    "id": "haymsf",
+    "name": "Hayman Solar Farm",
+    "duid": "HAYMSF1",
+    "duids": [
+     "HAYMSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 50,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.38207,
+     -17.55761
+    ]
+   },
+   "properties": {
+    "id": "kabanwf",
+    "name": "Kaban Wind Farm",
+    "duid": "KABANWF1",
+    "duids": [
+     "KABANWF1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 152,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.42048,
+     -20.87491
+    ]
+   },
+   "properties": {
+    "id": "kep",
+    "name": "Kennedy Energy Park",
+    "duid": "KEPSF1",
+    "duids": [
+     "KEPSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 15,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.36763,
+     -20.92712
+    ]
+   },
+   "properties": {
+    "id": "kep-2",
+    "name": "Kennedy Energy Park",
+    "duid": "KEPWF1",
+    "duids": [
+     "KEPWF1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 43,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.1423,
+     -18.88952
+    ]
+   },
+   "properties": {
+    "id": "ksp1",
+    "name": "Kidston Solar Project",
+    "duid": "KSP1",
+    "duids": [
+     "KSP1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 47,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.88223,
+     -26.53897
+    ]
+   },
+   "properties": {
+    "id": "kingasf",
+    "name": "Kingaroy Solar Farm",
+    "duid": "KINGASF1",
+    "duids": [
+     "KINGASF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 40,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.42629,
+     -23.08411
+    ]
+   },
+   "properties": {
+    "id": "lilyvasf",
+    "name": "Lilyvale Solar Farm",
+    "duid": "LILYSF1",
+    "duids": [
+     "LILYSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 100,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.61405,
+     -28.43203
+    ]
+   },
+   "properties": {
+    "id": "mcintyr",
+    "name": "MacIntyre Wind Farm",
+    "duid": "MCINTYR1",
+    "duids": [
+     "MCINTYR1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 890,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.54625,
+     -27.70817
+    ]
+   },
+   "properties": {
+    "id": "maryrsf",
+    "name": "Maryrorough Solar Farm",
+    "duid": "MARYRSF1",
+    "duids": [
+     "MARYRSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 27,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.71898,
+     -22.82355
+    ]
+   },
+   "properties": {
+    "id": "middlesf",
+    "name": "Middlemount Solar Farm",
+    "duid": "MIDDLSF1",
+    "duids": [
+     "MIDDLSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 26,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.38204,
+     -17.18237
+    ]
+   },
+   "properties": {
+    "id": "mewf",
+    "name": "Mount Emerald Wind Farm",
+    "duid": "MEWF1",
+    "duids": [
+     "MEWF1"
+    ],
+    "region": "QLD1",
+    "fuel": "wind",
+    "capacity_mw": 178,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.07725,
+     -24.51036
+    ]
+   },
+   "properties": {
+    "id": "mousf",
+    "name": "Moura Solar Farm",
+    "duid": "MOUSF1",
+    "duids": [
+     "MOUSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 82,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     152.43535,
+     -25.87489
+    ]
+   },
+   "properties": {
+    "id": "mucrksf",
+    "name": "Munna Creek Solar Farm",
+    "duid": "MUCRKSF1",
+    "duids": [
+     "MUCRKSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 120,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.6521,
+     -27.41105
+    ]
+   },
+   "properties": {
+    "id": "oakey2sf",
+    "name": "Oakey Solar Farm",
+    "duid": "OAKEY2SF + OAKEY1SF",
+    "duids": [
+     "OAKEY2SF",
+     "OAKEY1SF"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 80,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.72063,
+     -19.41281
+    ]
+   },
+   "properties": {
+    "id": "rrsf",
+    "name": "Ross River Solar Farm",
+    "duid": "RRSF1",
+    "duids": [
+     "RRSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 116,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.91877,
+     -22.14046
+    ]
+   },
+   "properties": {
+    "id": "rugbyr",
+    "name": "Rugby Run Solar Farm",
+    "duid": "RUGBYR1",
+    "duids": [
+     "RUGBYR1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 65,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.8885,
+     -19.33544
+    ]
+   },
+   "properties": {
+    "id": "smcsf",
+    "name": "Sun Metals Solar Farm",
+    "duid": "SMCSF1",
+    "duids": [
+     "SMCSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 121,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     152.7443,
+     -25.42265
+    ]
+   },
+   "properties": {
+    "id": "srsf",
+    "name": "Susan River Solar Farm",
+    "duid": "SRSF1",
+    "duids": [
+     "SRSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 75,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.76672,
+     -26.26159
+    ]
+   },
+   "properties": {
+    "id": "wandsf",
+    "name": "Wandoan Solar Farm",
+    "duid": "WANDSF2 + WANDSF1",
+    "duids": [
+     "WANDSF2",
+     "WANDSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 365,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     152.07126,
+     -28.18335
+    ]
+   },
+   "properties": {
+    "id": "warwsf1",
+    "name": "Warwick Solar Farm",
+    "duid": "WARWSF1 + WARWSF2",
+    "duids": [
+     "WARWSF1",
+     "WARWSF2"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 64,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     150.69364,
+     -26.95217
+    ]
+   },
+   "properties": {
+    "id": "wdgph",
+    "name": "Western Downs GPH",
+    "duid": "WDGPH1",
+    "duids": [
+     "WDGPH1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 400,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.74807,
+     -20.49487
+    ]
+   },
+   "properties": {
+    "id": "whitsf",
+    "name": "Whitsunday Solar Farm",
+    "duid": "WHITSF1",
+    "duids": [
+     "WHITSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 56,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     152.43547,
+     -26.07598
+    ]
+   },
+   "properties": {
+    "id": "woolgsf",
+    "name": "Woolooga Solar Farm",
+    "duid": "WOOLGSF1",
+    "duids": [
+     "WOOLGSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 176,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.5324,
+     -27.70949
+    ]
+   },
+   "properties": {
+    "id": "yaransf",
+    "name": "Yarranlea Solar Farm",
+    "duid": "YARANSF1",
+    "duids": [
+     "YARANSF1"
+    ],
+    "region": "QLD1",
+    "fuel": "solar",
+    "capacity_mw": 103,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.4827,
+     -35.09963
+    ]
+   },
+   "properties": {
+    "id": "adp",
+    "name": "Adelaide Desalination Plant",
+    "duid": "ADPPV1",
+    "duids": [
+     "ADPPV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 19,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.38764,
+     -34.49548
+    ]
+   },
+   "properties": {
+    "id": "bolivar",
+    "name": "Bolivar Waste Water Treatment Plant",
+    "duid": "BOWWPV1",
+    "duids": [
+     "BOWWPV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 6,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.84749,
+     -32.41454
+    ]
+   },
+   "properties": {
+    "id": "bngsf1",
+    "name": "Bungala Solar Farm",
+    "duid": "BNGSF1 + BNGSF2",
+    "duids": [
+     "BNGSF1",
+     "BNGSF2"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 220,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.40332,
+     -37.76024
+    ]
+   },
+   "properties": {
+    "id": "canunda1",
+    "name": "Canunda Wind Farm",
+    "duid": "CNUNDAWF",
+    "duids": [
+     "CNUNDAWF"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 46,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.58518,
+     -34.85085
+    ]
+   },
+   "properties": {
+    "id": "cathrock",
+    "name": "Cathedral Rocks",
+    "duid": "CATHROCK",
+    "duids": [
+     "CATHROCK"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 66,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.13082,
+     -33.50864
+    ]
+   },
+   "properties": {
+    "id": "clemgpwf",
+    "name": "Clements Gap Wind Farm",
+    "duid": "CLEMGPWF",
+    "duids": [
+     "CLEMGPWF"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 57,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.94417,
+     -33.79579
+    ]
+   },
+   "properties": {
+    "id": "gswf1a",
+    "name": "Goyder South Stage 1 Wind Farm",
+    "duid": "GSWF1A + GSWF1B1",
+    "duids": [
+     "GSWF1A",
+     "GSWF1B1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 397,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.73234,
+     -33.33972
+    ]
+   },
+   "properties": {
+    "id": "hallwf",
+    "name": "Hallett 1 Wind Farm",
+    "duid": "HALLWF1",
+    "duids": [
+     "HALLWF1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 95,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.85517,
+     -33.52259
+    ]
+   },
+   "properties": {
+    "id": "hallwf2",
+    "name": "Hallett 2 Wind Farm",
+    "duid": "HALLWF2",
+    "duids": [
+     "HALLWF2"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 71,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.56476,
+     -35.06312
+    ]
+   },
+   "properties": {
+    "id": "hvww",
+    "name": "Happy Valley WTP",
+    "duid": "HVWWPV1",
+    "duids": [
+     "HVWWPV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 8,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.55622,
+     -33.04283
+    ]
+   },
+   "properties": {
+    "id": "hornsdal3",
+    "name": "Hornsdale Wind Farm",
+    "duid": "HDWF3 + HDWF1 + HDWF2",
+    "duids": [
+     "HDWF3",
+     "HDWF1",
+     "HDWF2"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 313,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.41951,
+     -37.81488
+    ]
+   },
+   "properties": {
+    "id": "lkbonny-2",
+    "name": "Lake Bonney Stage 2 Windfarm",
+    "duid": "LKBONNY2",
+    "duids": [
+     "LKBONNY2"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 159,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.39304,
+     -37.75048
+    ]
+   },
+   "properties": {
+    "id": "lkbonny3",
+    "name": "Lake Bonney Stage 3 Wind Farm",
+    "duid": "LKBONNY3",
+    "duids": [
+     "LKBONNY3"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 39,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.4058,
+     -37.78153
+    ]
+   },
+   "properties": {
+    "id": "lkbonny1",
+    "name": "Lake Bonney Wind Farm Stage 1",
+    "duid": "LKBONNY1",
+    "duids": [
+     "LKBONNY1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 81,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.5572,
+     -32.56449
+    ]
+   },
+   "properties": {
+    "id": "lgapwf1",
+    "name": "Lincoln Gap Wind Farm",
+    "duid": "LGAPWF1 + LGAPWF2",
+    "duids": [
+     "LGAPWF1",
+     "LGAPWF2"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 208,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.18951,
+     -34.85422
+    ]
+   },
+   "properties": {
+    "id": "mannsf2",
+    "name": "Mannum 2 Solar Farm",
+    "duid": "MANNSF2",
+    "duids": [
+     "MANNSF2"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 29,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.26839,
+     -34.91468
+    ]
+   },
+   "properties": {
+    "id": "maps2",
+    "name": "Mannum Solar Farm",
+    "duid": "MAPS2PV1 + MAPS3PV1",
+    "duids": [
+     "MAPS2PV1",
+     "MAPS3PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 25,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.67929,
+     -34.01825
+    ]
+   },
+   "properties": {
+    "id": "mwps1",
+    "name": "Morgan-Whyalla Pipeline Pumping Station No 1",
+    "duid": "MWPS1PV1",
+    "duids": [
+     "MWPS1PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 4,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.42908,
+     -33.96867
+    ]
+   },
+   "properties": {
+    "id": "mwps2",
+    "name": "Morgan-Whyalla Pipeline Pumping Station No 2",
+    "duid": "MWPS2PV1",
+    "duids": [
+     "MWPS2PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 4,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.19349,
+     -33.97357
+    ]
+   },
+   "properties": {
+    "id": "mwps3",
+    "name": "Morgan-Whyalla Pipeline Pumping Station No 3",
+    "duid": "MWPS3PV1",
+    "duids": [
+     "MWPS3PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 6,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.05207,
+     -33.96169
+    ]
+   },
+   "properties": {
+    "id": "mwps4",
+    "name": "Morgan-Whyalla Pipeline Pumping Station No 4",
+    "duid": "MWPS4PV1",
+    "duids": [
+     "MWPS4PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 4,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136.71757,
+     -33.61934
+    ]
+   },
+   "properties": {
+    "id": "mtmillar",
+    "name": "Mt Millar Wind Farm",
+    "duid": "MTMILLAR",
+    "duids": [
+     "MTMILLAR"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 70,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.21151,
+     -35.09409
+    ]
+   },
+   "properties": {
+    "id": "mbps2",
+    "name": "Murray Bridge-Onkaparinga Pipeline Pumping Station No 2",
+    "duid": "MBPS2PV1",
+    "duids": [
+     "MBPS2PV1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 10,
+    "located_by": "openelectricity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.7296,
+     -33.30925
+    ]
+   },
+   "properties": {
+    "id": "nbhwf",
+    "name": "North Brown Hill Wind Farm",
+    "duid": "NBHWF1",
+    "duids": [
+     "NBHWF1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 132,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.8589,
+     -32.55722
+    ]
+   },
+   "properties": {
+    "id": "parep",
+    "name": "Port Augusta Renewable Energy Park",
+    "duid": "PAREPS1",
+    "duids": [
+     "PAREPS1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 77,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.90419,
+     -32.5982
+    ]
+   },
+   "properties": {
+    "id": "parep-2",
+    "name": "Port Augusta Renewable Energy Park",
+    "duid": "PAREPW1",
+    "duids": [
+     "PAREPW1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 201,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.11845,
+     -33.83015
+    ]
+   },
+   "properties": {
+    "id": "snowsth",
+    "name": "Snowtown Wind Farm South",
+    "duid": "SNOWSTH1 + SNOWTWN1",
+    "duids": [
+     "SNOWSTH1",
+     "SNOWTWN1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 225,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.14018,
+     -33.71394
+    ]
+   },
+   "properties": {
+    "id": "snownth",
+    "name": "Snowtown Wind Farm Stage 2 North",
+    "duid": "SNOWNTH1",
+    "duids": [
+     "SNOWNTH1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 144,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.13187,
+     -35.57622
+    ]
+   },
+   "properties": {
+    "id": "starfhill",
+    "name": "Starfish Hill Wind Farm",
+    "duid": "STARHLWF",
+    "duids": [
+     "STARHLWF"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 35,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.4883,
+     -35.27035
+    ]
+   },
+   "properties": {
+    "id": "tbsf",
+    "name": "Tailem Bend Solar Farm",
+    "duid": "TBSF1 + TB2SF1",
+    "duids": [
+     "TBSF1",
+     "TB2SF1"
+    ],
+    "region": "SA1",
+    "fuel": "solar",
+    "capacity_mw": 182,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.79284,
+     -33.38553
+    ]
+   },
+   "properties": {
+    "id": "bluff",
+    "name": "The Bluff Wind Farm",
+    "duid": "BLUFF1",
+    "duids": [
+     "BLUFF1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 53,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.91094,
+     -34.00101
+    ]
+   },
+   "properties": {
+    "id": "waterlwf",
+    "name": "Waterloo Wind Farm",
+    "duid": "WATERLWF",
+    "duids": [
+     "WATERLWF"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 130,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.70579,
+     -35.11034
+    ]
+   },
+   "properties": {
+    "id": "wpwf",
+    "name": "Wattle Point Wind Farm",
+    "duid": "WPWF",
+    "duids": [
+     "WPWF"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 91,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.8462,
+     -33.41536
+    ]
+   },
+   "properties": {
+    "id": "wgwf",
+    "name": "Willogoleche Wind Farm",
+    "duid": "WGWF1",
+    "duids": [
+     "WGWF1"
+    ],
+    "region": "SA1",
+    "fuel": "wind",
+    "capacity_mw": 121,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.72393,
+     -42.14961
+    ]
+   },
+   "properties": {
+    "id": "cthlwf",
+    "name": "Cattle Hill Wind Farm",
+    "duid": "CTHLWF1",
+    "duids": [
+     "CTHLWF1"
+    ],
+    "region": "TAS1",
+    "fuel": "wind",
+    "capacity_mw": 144,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.06523,
+     -41.77831
+    ]
+   },
+   "properties": {
+    "id": "granwf",
+    "name": "Granville Harbour Wind Farm",
+    "duid": "GRANWF1",
+    "duids": [
+     "GRANWF1"
+    ],
+    "region": "TAS1",
+    "fuel": "wind",
+    "capacity_mw": 110,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.00974,
+     -40.7798
+    ]
+   },
+   "properties": {
+    "id": "musselro",
+    "name": "Musselroe Wind Farm",
+    "duid": "MUSSELR1",
+    "duids": [
+     "MUSSELR1"
+    ],
+    "region": "TAS1",
+    "fuel": "wind",
+    "capacity_mw": 168,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.07944,
+     -37.2385
+    ]
+   },
+   "properties": {
+    "id": "arwf",
+    "name": "Ararat Wind Farm",
+    "duid": "ARWF1",
+    "duids": [
+     "ARWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 241,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.94929,
+     -38.74679
+    ]
+   },
+   "properties": {
+    "id": "bhwf",
+    "name": "Bald Hills Wind Farm",
+    "duid": "BALDHWF1",
+    "duids": [
+     "BALDHWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 106,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.77865,
+     -34.68709
+    ]
+   },
+   "properties": {
+    "id": "bannsp",
+    "name": "Bannerton Solar Park",
+    "duid": "BANN1",
+    "duids": [
+     "BANN1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 88,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.45355,
+     -37.88634
+    ]
+   },
+   "properties": {
+    "id": "bryb1wf",
+    "name": "Berrybank Wind Farm",
+    "duid": "BRYB1WF1 + BRYB2WF2",
+    "duids": [
+     "BRYB1WF1",
+     "BRYB2WF2"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 280,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.96251,
+     -37.11806
+    ]
+   },
+   "properties": {
+    "id": "bulgana",
+    "name": "Bulgana Green Power Hub",
+    "duid": "BULGANA1",
+    "duids": [
+     "BULGANA1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 204,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.26602,
+     -37.09817
+    ]
+   },
+   "properties": {
+    "id": "chytwf",
+    "name": "Cherry Tree Wind Farm",
+    "duid": "CHYTWF1",
+    "duids": [
+     "CHYTWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 57,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.2178,
+     -35.88681
+    ]
+   },
+   "properties": {
+    "id": "cohuna",
+    "name": "Cohuna Solar Farm",
+    "duid": "COHUNSF1",
+    "duids": [
+     "COHUNSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 27,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.15372,
+     -37.12155
+    ]
+   },
+   "properties": {
+    "id": "crowlwf",
+    "name": "Crowlands Wind Farm",
+    "duid": "CROWLWF1",
+    "duids": [
+     "CROWLWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 79,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.97571,
+     -37.8703
+    ]
+   },
+   "properties": {
+    "id": "dundwf",
+    "name": "Dundonnell Wind Farm",
+    "duid": "DUNDWF1 + DUNDWF3 + DUNDWF2",
+    "duids": [
+     "DUNDWF1",
+     "DUNDWF3",
+     "DUNDWF2"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 336,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.99819,
+     -37.75742
+    ]
+   },
+   "properties": {
+    "id": "elainewf",
+    "name": "Elaine Wind Farm",
+    "duid": "ELAINWF1",
+    "duids": [
+     "ELAINWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 82,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.78039,
+     -35.73317
+    ]
+   },
+   "properties": {
+    "id": "gannsf",
+    "name": "Gannawarra Solar Farm",
+    "duid": "GANNSF1",
+    "duids": [
+     "GANNSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 50,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.98676,
+     -36.41039
+    ]
+   },
+   "properties": {
+    "id": "girgsf",
+    "name": "Girgarre Solar Farm",
+    "duid": "GIRGSF",
+    "duids": [
+     "GIRGSF"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 76,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.13977,
+     -36.49864
+    ]
+   },
+   "properties": {
+    "id": "glrwnsf",
+    "name": "Glenrowan West Solar Farm",
+    "duid": "GLRWNSF1 + GLENSF1",
+    "duids": [
+     "GLRWNSF1",
+     "GLENSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 212,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.77798,
+     -37.97009
+    ]
+   },
+   "properties": {
+    "id": "gpwfeast",
+    "name": "Golden Plains Wind Farm East",
+    "duid": "GPWFEST2 + GPWFEST1 + GPWFEST3",
+    "duids": [
+     "GPWFEST2",
+     "GPWFEST1",
+     "GPWFEST3"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 733,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.64754,
+     -37.89805
+    ]
+   },
+   "properties": {
+    "id": "gpwfwest",
+    "name": "Golden Plains Wind Farm West",
+    "duid": "GPWFWST2 + GPWFWST1",
+    "duids": [
+     "GPWFWST2",
+     "GPWFWST1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 557,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.92579,
+     -36.43136
+    ]
+   },
+   "properties": {
+    "id": "goesf",
+    "name": "Goorambat East Solar Farm",
+    "duid": "GOESF1",
+    "duids": [
+     "GOESF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 250,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.2521,
+     -34.41541
+    ]
+   },
+   "properties": {
+    "id": "karsf",
+    "name": "Karadoc Solar Farm",
+    "duid": "KARSF1",
+    "duids": [
+     "KARSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 90,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.94126,
+     -35.77721
+    ]
+   },
+   "properties": {
+    "id": "kerngsp1",
+    "name": "Kerang Solar Plant",
+    "duid": "KERNGSP1",
+    "duids": [
+     "KERNGSP1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 30,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.29424,
+     -35.0297
+    ]
+   },
+   "properties": {
+    "id": "kiamsf",
+    "name": "Kiamal Solar Farm",
+    "duid": "KIAMSF1",
+    "duids": [
+     "KIAMSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 200,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     141.74739,
+     -36.39657
+    ]
+   },
+   "properties": {
+    "id": "kiatawf",
+    "name": "Kiata Wind Farm",
+    "duid": "KIATAWF1",
+    "duids": [
+     "KIATAWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 31,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.18648,
+     -38.00643
+    ]
+   },
+   "properties": {
+    "id": "macarth",
+    "name": "Macarthur Wind Farm",
+    "duid": "MACARTH1",
+    "duids": [
+     "MACARTH1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 420,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.13079,
+     -36.49034
+    ]
+   },
+   "properties": {
+    "id": "mokoansf",
+    "name": "Mokoan Solar Farm",
+    "duid": "MOKOSF1",
+    "duids": [
+     "MOKOSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 46,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.19131,
+     -37.65497
+    ]
+   },
+   "properties": {
+    "id": "moorawf",
+    "name": "Moorabool Wind Farm",
+    "duid": "MOORAWF1",
+    "duids": [
+     "MOORAWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 305,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.85287,
+     -38.14676
+    ]
+   },
+   "properties": {
+    "id": "mrtlswf",
+    "name": "Mortlake South Wind Farm",
+    "duid": "MRTLSWF1",
+    "duids": [
+     "MRTLSWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 153,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.80195,
+     -38.25868
+    ]
+   },
+   "properties": {
+    "id": "mtgelwf",
+    "name": "Mt Gellibrand Wind Farm",
+    "duid": "MTGELWF1",
+    "duids": [
+     "MTGELWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 132,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.8892,
+     -37.83169
+    ]
+   },
+   "properties": {
+    "id": "mtmercer",
+    "name": "Mt Mercer Wind Farm",
+    "duid": "MERCER01",
+    "duids": [
+     "MERCER01"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 131,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.3182,
+     -36.43325
+    ]
+   },
+   "properties": {
+    "id": "muwawf",
+    "name": "Murra Warra Wind Farm",
+    "duid": "MUWAWF1 + MUWAWF2",
+    "duids": [
+     "MUWAWF1",
+     "MUWAWF2"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 428,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.47456,
+     -36.15924
+    ]
+   },
+   "properties": {
+    "id": "numurksf",
+    "name": "Numurkah Solar Farm",
+    "duid": "NUMURSF1",
+    "duids": [
+     "NUMURSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 100,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.54673,
+     -37.68705
+    ]
+   },
+   "properties": {
+    "id": "oakland",
+    "name": "Oaklands Hill Wind Farm",
+    "duid": "OAKLAND1",
+    "duids": [
+     "OAKLAND1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 63,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.12632,
+     -38.28681
+    ]
+   },
+   "properties": {
+    "id": "ryancwf",
+    "name": "Ryan Corner Wind Farm",
+    "duid": "RYANCWF1",
+    "duids": [
+     "RYANCWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 205,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.77378,
+     -37.93071
+    ]
+   },
+   "properties": {
+    "id": "saltcrk",
+    "name": "Salt Creek Wind Farm",
+    "duid": "SALTCRK1",
+    "duids": [
+     "SALTCRK1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 54,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.33786,
+     -37.54981
+    ]
+   },
+   "properties": {
+    "id": "stockyd",
+    "name": "Stockyard Hill Wind Farm",
+    "duid": "STOCKYD1",
+    "duids": [
+     "STOCKYD1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 511,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.54136,
+     -34.78818
+    ]
+   },
+   "properties": {
+    "id": "wemensf1",
+    "name": "Wemen Solar Farm",
+    "duid": "WEMENSF1",
+    "duids": [
+     "WEMENSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 88,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.13117,
+     -36.49622
+    ]
+   },
+   "properties": {
+    "id": "winnsf",
+    "name": "Winton Solar Farm",
+    "duid": "WINNSF1 + WINTSF1",
+    "duids": [
+     "WINNSF1",
+     "WINTSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 185,
+    "located_by": "ga"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.39353,
+     -36.16444
+    ]
+   },
+   "properties": {
+    "id": "wunusf",
+    "name": "Wunghnu Solar Farm",
+    "duid": "WUNUSF1",
+    "duids": [
+     "WUNUSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 75,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.17376,
+     -34.39645
+    ]
+   },
+   "properties": {
+    "id": "yatsf",
+    "name": "Yatpool Solar Farm",
+    "duid": "YATSF1",
+    "duids": [
+     "YATSF1"
+    ],
+    "region": "VIC1",
+    "fuel": "solar",
+    "capacity_mw": 81,
+    "located_by": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.03055,
+     -37.62634
+    ]
+   },
+   "properties": {
+    "id": "yendonwf",
+    "name": "Yendon Wind Farm",
+    "duid": "YENDWF1",
+    "duids": [
+     "YENDWF1"
+    ],
+    "region": "VIC1",
+    "fuel": "wind",
+    "capacity_mw": 142,
+    "located_by": "osm"
+   }
+  }
+ ]
 }

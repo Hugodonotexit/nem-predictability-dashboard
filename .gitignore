@@ -46,3 +46,7 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# AEMO and Open-Meteo downloads (server.py, tools/build_siting.py)
+/cache/
+__pycache__/

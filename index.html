@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NEM Predictability</title>
-  <meta name="description" content="Solar and wind resource, forecast error and predictability for NEM solar sites, with modelled $ lost from missed predictions.">
+  <meta name="description" content="Forecast error and predictability for NEM solar and wind farms, with regional prices, interconnector flows, the HV network and modelled $ lost from missed predictions.">
   <meta name="theme-color" content="#040a18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081227'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f5be3a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,19 +27,30 @@
       </svg>
       <div class="brand-text">
         <h1>NEM Predictability</h1>
-        <p>Solar forecast performance</p>
+        <p>Solar and wind forecast performance</p>
       </div>
-      <span class="pill" id="sample-pill" hidden>Sample data</span>
+      <span class="pill" id="mode-pill" hidden></span>
     </div>
     <div class="topbar-controls">
+      <button type="button" id="source-btn" class="source-btn" hidden>
+        <span class="source-dot" aria-hidden="true"></span><span class="source-label">Solcast</span>
+      </button>
       <label class="field">
         <span>Region</span>
         <select id="region-select"></select>
       </label>
       <label class="field">
-        <span>Date</span>
-        <input type="date" id="date-input">
+        <span>Sites</span>
+        <select id="fuel-select"></select>
       </label>
+      <div class="field">
+        <span id="date-label">Date</span>
+        <div class="date-step" role="group" aria-labelledby="date-label">
+          <button type="button" class="icon-btn step-btn" id="date-prev" aria-label="Previous day" title="Previous day ( [ )">&#8249;</button>
+          <input type="date" id="date-input" aria-labelledby="date-label">
+          <button type="button" class="icon-btn step-btn" id="date-next" aria-label="Next day" title="Next day ( ] )">&#8250;</button>
+        </div>
+      </div>
       <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme"></button>
     </div>
   </header>
@@ -49,16 +60,53 @@
       <section class="panel">
         <h2>Site metric</h2>
         <div id="metric-options" class="choice-list" role="radiogroup" aria-label="Site metric"></div>
+        <label class="method">
+          <span>Predictability method</span>
+          <select id="pred-method"></select>
+        </label>
+        <div class="method-settings" id="pred-settings" hidden></div>
+        <p class="panel-note pred-hint" id="pred-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" id="compare-panel">
+        <h2>Predictability vs error</h2>
+        <div id="compare-y" class="segmented" role="radiogroup" aria-label="Compare predictability with"></div>
+        <div id="compare-chart" class="compare-chart"></div>
+        <p class="panel-note" id="compare-note"></p>
+      </section>
+
+      <section class="panel" id="siting-panel">
+        <h2>Where to build</h2>
+        <div id="siting-options" class="segmented" role="radiogroup" aria-label="New-farm predictability layer"></div>
+        <p class="panel-note" id="siting-note"></p>
       </section>
 
       <section class="panel">
-        <h2>Weather layer</h2>
+        <h2>Map layers</h2>
         <div id="weather-options" class="segmented" role="radiogroup" aria-label="Weather layer"></div>
-        <label class="switch">
-          <input type="checkbox" id="heat-toggle" checked>
-          <span class="switch-track" aria-hidden="true"></span>
-          <span>Heatmap glow around sites</span>
-        </label>
+        <p class="panel-note" id="weather-note" hidden></p>
+        <div class="switches">
+          <label class="switch">
+            <input type="checkbox" id="network-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>HV transmission network</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="prices-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Regional prices</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="flows-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Interconnector flows</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="heat-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Heatmap glow around sites</span>
+          </label>
+        </div>
       </section>
 
       <section class="panel">
@@ -86,8 +134,9 @@
       <section class="kpis" id="kpis" aria-label="Summary"></section>
 
       <div class="map-wrap">
-        <div id="map" role="region" aria-label="Map of NEM solar sites"></div>
+        <div id="map" role="region" aria-label="Map of NEM solar and wind sites"></div>
         <div class="legend glass" id="legend"></div>
+        <div class="map-notice glass" id="map-notice" role="status" hidden></div>
 
         <aside id="detail" class="detail glass" hidden aria-live="polite">
           <button type="button" class="icon-btn detail-close" id="detail-close" aria-label="Close details">&times;</button>
@@ -100,6 +149,8 @@
       <p class="footnote" id="data-note"></p>
     </main>
   </div>
+
+  <dialog id="source-dialog" class="dialog" aria-label="Solcast data"></dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
   <script type="module" src="js/main.js"></script>

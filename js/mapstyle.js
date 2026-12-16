@@ -14,12 +14,14 @@ export const MAP_COLORS = {
     state: '#2d4675', country: '#3d5b8f',
     label: '#7488b0', labelStrong: '#b4c3e0', stateLabel: '#3f5683', halo: '#050c1d',
     siteStroke: '#081227', siteMuted: '#3a4d75', selected: '#ffffff',
+    grid: '#5f7fbd',
   },
   light: {
     land: '#f1f4f9', water: '#cddcee', coast: '#b2c5de', road: '#e0e6ef',
     state: '#a9b8cd', country: '#8b9db7',
     label: '#62728d', labelStrong: '#2a3750', stateLabel: '#9fadc2', halo: '#ffffff',
     siteStroke: '#ffffff', siteMuted: '#b5c0d2', selected: '#0f1b33',
+    grid: '#7f92b3',
   },
 };
 

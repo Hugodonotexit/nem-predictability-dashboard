@@ -1,7 +1,7 @@
 // Draggable day timeline: scrub across the 5-minute dispatch intervals, play/pause,
 // with total actual vs forecast output drawn behind the track.
 
-import { STEPS_PER_DAY, MARKET_TZ, fmtClock, fmtMW } from './config.js';
+import { STEPS_PER_DAY, MARKET_TZ, fmtClock, fmtMW, isNum } from './config.js';
 import { linePath, areaPath, extent } from './charts.js';
 
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
@@ -33,6 +33,7 @@ export function createTimeline(root, { onChange }) {
           <path class="tl-actual" vector-effect="non-scaling-stroke"/>
           <path class="tl-forecast" vector-effect="non-scaling-stroke"/>
         </svg>
+        <div class="tl-empty" hidden></div>
         <div class="tl-future"></div>
         <div class="tl-hover" hidden></div>
         <div class="tl-cursor"><span class="tl-knob"></span></div>
@@ -42,8 +43,8 @@ export function createTimeline(root, { onChange }) {
         .map((h) => `<span style="left:${(h / 24) * 100}%">${String(h).padStart(2, '0')}</span>`).join('')}</div>
     </div>
     <div class="tl-legend">
-      <span><i class="key key-area tl-key-actual"></i>Actual</span>
-      <span><i class="key key-dash tl-key-forecast"></i>Forecast</span>
+      <span><i class="key key-area tl-key-actual"></i><b class="tl-label-actual">Actual</b></span>
+      <span><i class="key key-dash tl-key-forecast"></i><b class="tl-label-forecast">Forecast</b></span>
     </div>`;
 
   const $ = (sel) => root.querySelector(sel);
@@ -58,6 +59,7 @@ export function createTimeline(root, { onChange }) {
 
   let index = 0;
   let series = { actual: [], forecast: [] };
+  let labels = { actual: 'Actual', forecast: 'Forecast' };
   let dragging = false;
   let playing = false;
   let speed = 0;
@@ -98,7 +100,7 @@ export function createTimeline(root, { onChange }) {
     const a = series.actual[i];
     const f = series.forecast[i];
     tip.innerHTML = `<b>${fmtClock(i)}</b>`
-      + (a != null ? `<span>Actual <em>${fmtMW(a)}</em></span><span>Forecast <em>${fmtMW(f)}</em></span>` : '');
+      + (isNum(a) || isNum(f) ? `<span>${labels.actual} <em>${fmtMW(a)}</em></span><span>${labels.forecast} <em>${fmtMW(f)}</em></span>` : '');
   }
   function hideHover() { hover.hidden = true; tip.hidden = true; }
 
@@ -203,6 +205,18 @@ export function createTimeline(root, { onChange }) {
       $('.tl-area').setAttribute('d', areaPath(night(actual), y, 100));
       $('.tl-actual').setAttribute('d', linePath(night(actual), y));
       $('.tl-forecast').setAttribute('d', linePath(night(forecast), y));
+    },
+    /** Series names for the legend and tooltip. */
+    setLabels(next) {
+      labels = { ...labels, ...next };
+      $('.tl-label-actual').textContent = labels.actual;
+      $('.tl-label-forecast').textContent = labels.forecast;
+    },
+    /** Text over an empty track (e.g. no data for the day); null to clear. */
+    setMessage(text) {
+      const box = $('.tl-empty');
+      box.hidden = !text;
+      box.textContent = text ?? '';
     },
   };
 }

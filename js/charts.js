@@ -1,6 +1,6 @@
-// Small SVG chart helpers: path builders, KPI sparkline, and a day series chart with hover.
-// Charts use viewBox x = interval index (0..n-1), y = 0..100, stretched to fit;
-// strokes use non-scaling-stroke so they stay crisp at any size.
+// Small SVG chart helpers: path builders, KPI sparkline, a day series chart with hover, and a
+// scatter of sites. Charts use viewBox x = interval index (0..n-1), y = 0..100, stretched to fit;
+// strokes use non-scaling-stroke so they stay crisp at any size. Dots are HTML, so they stay round.
 
 import { STEPS_PER_DAY, fmtClock } from './config.js';
 import { niceCeil } from './scale.js';
@@ -173,7 +173,7 @@ export function createSeriesChart({ series, format }) {
       ...series.map((s) => {
         const key = el('span', `key key-${s.kind}`);
         key.style.setProperty('--key', s.color);
-        return el('div', 'tip-row', '', key, el('span', '', s.label), el('b', '', format(s.values[i])));
+        return el('div', 'tip-row', '', key, el('span', '', s.label), el('b', '', ok(s.values[i]) ? format(s.values[i]) : '—'));
       }),
     );
     tip.style.left = `${x}%`;
@@ -185,6 +185,110 @@ export function createSeriesChart({ series, format }) {
     el: wrap,
     setCursor(i) { cursor.style.left = `${(i / (n - 1)) * 100}%`; },
   };
+}
+
+/** Least-squares line through { x, y } points, as v => y; null for fewer than 3 points or no spread in x. */
+function fitLine(pts) {
+  const n = pts.length;
+  if (n < 3) return null;
+  let sx = 0; let sy = 0; let sxx = 0; let sxy = 0;
+  for (const p of pts) { sx += p.x; sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y; }
+  const d = n * sxx - sx * sx;
+  if (!(Math.abs(d) > 1e-12)) return null;
+  const b = (n * sxy - sx * sy) / d;
+  const a = (sy - b * sx) / n;
+  return (v) => a + b * v;
+}
+
+/**
+ * One dot per site, with a least-squares trend line per group. Values outside the y domain sit on
+ * its edge, faded. Hover names the site; a click calls onPick(id).
+ * @param {{ points: { id: string, x: number, y: number, group: string, label: string }[],
+ *           groups: { [group: string]: { color: string, label: string } },
+ *           x: { domain: [number, number], format: (v: number) => string, label: string },
+ *           y: { domain: [number, number], format: (v: number) => string, label: string },
+ *           caption?: { color: string, text: string }, selectedId?: string|null, onPick?: (id: string) => void }} opts
+ * caption, if given, heads the chart in place of the y label.
+ */
+export function createScatter({ points, groups, x, y, caption = null, selectedId = null, onPick }) {
+  const [x0, x1] = x.domain;
+  const [y0, y1] = y.domain;
+  const px = (v) => ((v - x0) / (x1 - x0)) * 100;
+  const py = (v) => 100 - ((Math.min(y1, Math.max(y0, v)) - y0) / (y1 - y0)) * 100;
+
+  const wrap = el('div', 'scatter');
+  const plot = el('div', 'scatter-plot');
+  const svg = svgEl('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  for (const g of [0, 50, 100]) {
+    svg.append(svgEl('line', { x1: 0, x2: 100, y1: g, y2: g, class: g === 100 ? 'chart-base' : 'chart-grid', 'vector-effect': 'non-scaling-stroke' }));
+  }
+  for (const [g, info] of Object.entries(groups)) {
+    const pts = points.filter((p) => p.group === g);
+    const fit = fitLine(pts);
+    if (!fit) continue;
+    let lo = Infinity; let hi = -Infinity;
+    for (const p of pts) { lo = Math.min(lo, p.x); hi = Math.max(hi, p.x); }
+    svg.append(svgEl('line', {
+      x1: px(lo), y1: py(fit(lo)), x2: px(hi), y2: py(fit(hi)),
+      stroke: info.color, class: 'scatter-trend', 'vector-effect': 'non-scaling-stroke',
+    }));
+  }
+  plot.append(svg);
+
+  const dots = new Map();
+  for (const p of points) {
+    const dot = el('span', `scatter-dot is-${p.group}${p.y > y1 || p.y < y0 ? ' is-clipped' : ''}`);
+    dot.style.left = `${px(p.x)}%`;
+    dot.style.top = `${py(p.y)}%`;
+    dot.style.setProperty('--dot', groups[p.group]?.color ?? 'currentColor');
+    dot.dataset.id = p.id;
+    dots.set(p.id, { dot, p });
+    plot.append(dot);
+  }
+  const yTop = el('span', 'scatter-ytick is-top', y.format(y1));
+  const yBottom = el('span', 'scatter-ytick is-bottom', y.format(y0));
+  const tip = el('div', 'chart-tip scatter-tip');
+  tip.hidden = true;
+  plot.append(yTop, yBottom, tip);
+
+  const xAxis = el('div', 'scatter-xaxis', '', el('span', '', x.format(x0)), el('span', 'scatter-xlabel', x.label), el('span', '', x.format(x1)));
+  let head = el('div', 'scatter-ylabel', y.label);
+  if (caption) {
+    const key = el('i', 'scatter-key');
+    key.style.background = caption.color;
+    head = el('div', 'scatter-caption', '', key, caption.text);
+  }
+  wrap.append(head, plot, xAxis);
+
+  plot.addEventListener('pointerover', (e) => {
+    const hit = dots.get(e.target.closest?.('.scatter-dot')?.dataset.id);
+    if (!hit) return;
+    const { p } = hit;
+    tip.hidden = false;
+    tip.replaceChildren(
+      el('div', 'tip-time', p.label),
+      el('div', 'tip-row scatter-tip-row', '', el('span', '', x.label.replace(/ →$/, '')), el('b', '', x.format(p.x))),
+      el('div', 'tip-row scatter-tip-row', '', el('span', '', y.label), el('b', '', y.format(p.y))),
+    );
+    const left = px(p.x);
+    tip.style.left = `${left}%`;
+    tip.style.top = `${Math.max(8, py(p.y))}%`;
+    tip.classList.toggle('flip', left > 55);
+  });
+  plot.addEventListener('pointerout', (e) => { if (e.target.closest?.('.scatter-dot')) tip.hidden = true; });
+  plot.addEventListener('click', (e) => {
+    const id = e.target.closest?.('.scatter-dot')?.dataset.id;
+    if (id) onPick?.(id);
+  });
+
+  let selected = null;
+  function setSelected(id) {
+    selected?.classList.remove('is-selected');
+    selected = dots.get(id)?.dot ?? null;
+    if (selected) { selected.classList.add('is-selected'); plot.append(selected); } // on top of the others
+  }
+  setSelected(selectedId);
+  return { el: wrap, setSelected };
 }
 
 function el(tag, cls = '', text = '', ...children) {
