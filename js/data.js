@@ -1,9 +1,9 @@
 // Data access. Everything the dashboard reads goes through a "source":
 //   demo  synthetic sample data (js/sample.js), no network calls
 //   live  AEMO market data via server.py (/api/aemo/day: unit output, AEMO's unit
-//         forecasts, regional prices and demand, interconnector flows), Solcast weather
-//         cached in the browser (js/solcast.js, js/store.js), and predictability files
-//         computed offline (data/predictability/<date>.json)
+//         forecasts, regional prices and demand, interconnector flows), Open-Meteo weather
+//         (/api/weather, js/weathergrid.js), and predictability files computed offline
+//         (data/predictability/<date>.json)
 //
 // Each source also has history(date, days, sites, onProgress, stale): every site's output over
 // the days before `date`, which the predictability measures (js/predictability.js) run over,
@@ -15,15 +15,13 @@
 
 import { STEPS_PER_DAY, INTERVAL_MIN, dayStartMs, todayAEST, addDays, ghiToMw, isNum, fmtDay } from './config.js';
 import { createSampleModel, generateSeries, generateMarket, generateOutput, createGridSampler } from './sample.js';
-import { openStore } from './store.js';
-import { createSolcast } from './solcast.js';
 import { daylightMask } from './sun.js';
-import { createSiteGrid } from './sitegrid.js';
+import { createWeatherGrid, toIntervals } from './weathergrid.js';
 
 /**
  * Which mode to run in. server.py says so at /api/config (`--demo` or not).
  * Without server.py (any static host) only the demo can work, since live mode
- * needs its AEMO and Solcast endpoints. `?demo` in the URL forces the demo.
+ * needs its AEMO and weather endpoints. `?demo` in the URL forces the demo.
  */
 export async function getRuntime() {
   const forceDemo = new URLSearchParams(location.search).has('demo');
@@ -79,15 +77,15 @@ const H = INTERVAL_MIN / 60;
  * One market day (288 × 5-min intervals, AEST):
  *
  * series:  Map<siteId, { actual_mw, forecast_mw, forecast_error, dollars_lost, predictability,
- *                        ghi, wind, cloud?, price, curtailed, active, ... }>   gaps are NaN
+ *                        ghi, ghi_is_forecast, wind, price, curtailed, active, ... }>   gaps are NaN
  * market:  { regions: { NSW1: { price, demand } }, interconnectors: { id: { flow, export, import } } } | null
- * grid:    { spec: { west, north, step, nx, ny }, frame(kind, index) -> Float32Array } | null
+ * grid:    { spec: { west, north, step, nx, ny }, frame(kind, index) -> Float32Array, cells? } | null
  * avail:   { output, forecast_error, dollars_lost, ghi, weather, prices, flows, history }: { ok, reason? }
  *          (history: whether the predictability measures can run, i.e. there is measured output)
  * predFile { methods: { id: { label, description, sites } } } | null, precomputed predictability
  * sources: { output, forecast } labels for where the numbers come from
  * notice:  { kind, title, text } | null, shown over the map when there's nothing to draw
- * pending: Promise | null, resolves when slower data (AEMO) has arrived; load the day again then
+ * pending: Promise | null, resolves when slower data (AEMO, weather) has arrived; load the day again then
  * complete: true once the day's data is final (past days with everything published)
  */
 export function createDemoSource() {
@@ -144,18 +142,20 @@ async function demoHistory(date, days, sites, onProgress, stale) {
   return { days: out, missing: 0, uncapped: 0, final: true };
 }
 
-/** /api/aemo/day, remembered per date. Unfinished days (today) are fetched again after a few minutes. */
-function createAemoClient() {
+/**
+ * A per-date JSON endpoint, remembered per date: { data, error?, promise? } for the latest answer.
+ * Unfinished days are fetched again after refreshMs; done(data) says when a day is finished.
+ */
+function createDayClient(path, refreshMs, done) {
   const days = new Map();
-  const REFRESH_MS = 5 * 60e3;
   const RETRY_MS = 60e3;
 
   function get(date) {
     const e = days.get(date);
     if (e?.promise) return e;
-    const stale = e && Date.now() - e.at > (e.error ? RETRY_MS : REFRESH_MS) && !e.data?.complete;
+    const stale = e && Date.now() - e.at > (e.error ? RETRY_MS : refreshMs) && !(e.data && done(e.data));
     if (e && !stale) return e;
-    const promise = fetch(`api/aemo/day?date=${date}`)
+    const promise = fetch(`${path}?date=${date}`)
       .then(async (res) => {
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
@@ -169,6 +169,12 @@ function createAemoClient() {
 
   return { get };
 }
+
+/** /api/aemo/day: unfinished days (today) are fetched again after 5 minutes. */
+const createAemoClient = () => createDayClient('api/aemo/day', 5 * 60e3, (d) => d.complete);
+
+/** /api/weather: Open-Meteo for the day; unfinished days are fetched again after 15 minutes. */
+const createWeatherClient = () => createDayClient('api/weather', 15 * 60e3, (d) => d.final);
 
 /** /api/aemo/output, one day per request, three at a time. Finished days are kept for the session. */
 function createOutputClient() {
@@ -239,6 +245,9 @@ function normalisePredFile(json) {
   return null;
 }
 
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+const pendingOf = (...ps) => (ps.some(Boolean) ? Promise.race(ps.filter(Boolean)) : null);
+
 const sumAt = (units, duids, key, i) => {
   let sum = 0;
   for (const d of duids) {
@@ -249,10 +258,9 @@ const sumAt = (units, duids, key, i) => {
   return sum;
 };
 
-export async function createLiveSource(runtime) {
-  const store = await openStore();
-  const solcast = createSolcast({ proxy: runtime.solcastProxy ?? 'solcast', store });
+export async function createLiveSource() {
   const aemo = createAemoClient();
+  const weather = createWeatherClient();
   const outputs = createOutputClient();
 
   async function loadPredictability(date) {
@@ -268,31 +276,33 @@ export async function createLiveSource(runtime) {
 
   async function loadDay(date, sites) {
     const ae = aemo.get(date);
-    const [actual, forecast, predFile] = await Promise.all([
-      store.getDay('actual', date), store.getDay('forecast', date), loadPredictability(date),
-    ]);
+    const wx = weather.get(date);
+    const predFile = await loadPredictability(date);
     const A = ae.data;
+    const W = wx.data;
     const units = A?.units ?? {};
     const useAemo = Boolean(A?.have?.scada);
     const n = STEPS_PER_DAY;
     const start = dayStartMs(date);
+    // Intervals from here on haven't happened yet: weather there is a forecast.
+    const nowIdx = Math.max(0, Math.min(n, Math.floor((Date.now() - start) / (INTERVAL_MIN * 60e3))));
     const nan = () => new Float32Array(n).fill(NaN);
-    const has = { actual: false, forecast: false, fe: false, usd: false, ghi: false, solcast: false };
+    const has = { actual: false, forecast: false, fe: false, usd: false, ghi: false, wx: false };
     const series = new Map();
 
     for (const s of sites) {
       const cap = s.capacity_mw;
       const wind = s.fuel === 'wind';
-      const a = actual.get(s.id)?.values ?? {};
-      const fr = forecast.get(s.id);
-      const f = fr?.values ?? {};
+      const w = W?.sites?.[s.id];
       const price = A?.regions?.[s.region]?.price;
       const S = {
         actual_mw: nan(), forecast_mw: nan(), forecast_error: nan(), dollars_lost: nan(),
         predictability: new Array(n).fill(null),
-        ghi: nan(), ghi_is_forecast: new Uint8Array(n), cloud: nan(), wind: nan(), price: nan(),
+        ghi: !wind && w ? toIntervals(w.ghi, 'ghi', W.step) : nan(),
+        ghi_is_forecast: Uint8Array.from({ length: n }, (_, i) => (i >= nowIdx ? 1 : 0)),
+        wind: w ? toIntervals(w.wind, 'wind', W.step) : nan(),
+        price: nan(),
         curtailed: new Uint8Array(n),
-        forecast_issued: fr?.issued ?? null,
         active: wind ? new Uint8Array(n).fill(1) : daylightMask(s.lnglat, start),
       };
       for (let i = 0; i < n; i++) {
@@ -300,10 +310,11 @@ export async function createLiveSource(runtime) {
           S.actual_mw[i] = sumAt(units, s.duids, 'mw', i);
           S.forecast_mw[i] = sumAt(units, s.duids, 'fc', i);
           S.curtailed[i] = s.duids.some((d) => units[d]?.capped?.[i]) ? 1 : 0;
-        } else if (!wind) {
-          // No AEMO data (a future day, or NEMWEB unreachable): estimate solar output from Solcast GHI.
-          if (isNum(a.ghi?.[i])) S.actual_mw[i] = ghiToMw(a.ghi[i], cap);
-          if (isNum(f.ghi?.[i])) S.forecast_mw[i] = ghiToMw(f.ghi[i], cap);
+        } else if (!wind && isNum(S.ghi[i])) {
+          // No AEMO data (a future day, before NEMWEB's archive, or NEMWEB unreachable): estimate
+          // solar output from Open-Meteo's irradiance, as an actual for the past and a forecast ahead.
+          if (i < nowIdx) S.actual_mw[i] = ghiToMw(S.ghi[i], cap);
+          else S.forecast_mw[i] = ghiToMw(S.ghi[i], cap);
         }
         if (isNum(price?.[i])) S.price[i] = price[i];
         const act = S.actual_mw[i];
@@ -318,16 +329,7 @@ export async function createLiveSource(runtime) {
           if (isNum(S.price[i])) { S.dollars_lost[i] = miss * H * Math.abs(S.price[i]); has.usd = true; }
         }
 
-        // Weather from Solcast: the estimated actual where there is one, else the forecast.
-        const pick = (k) => (isNum(a[k]?.[i]) ? a[k][i] : (f[k]?.[i] ?? NaN));
-        if (!wind) {
-          S.ghi[i] = pick('ghi');
-          S.ghi_is_forecast[i] = !isNum(a.ghi?.[i]) && isNum(f.ghi?.[i]) ? 1 : 0;
-          if (isNum(S.ghi[i])) has.ghi = true;
-        }
-        S.cloud[i] = pick('cloud_opacity') / 100;
-        S.wind[i] = pick('wind_speed_10m');
-        if (isNum(S.wind[i]) || isNum(S.ghi[i])) has.solcast = true;
+        if (isNum(S.ghi[i])) has.ghi = true;
       }
       series.set(s.id, S);
     }
@@ -341,15 +343,14 @@ export async function createLiveSource(runtime) {
       : future ? 'AEMO data only exists for days that have started'
       : 'No AEMO data for this day';
 
-    const hasKey = solcast.hasKey();
-    const cov = solcast.coverage(date);
-    const outsidePlan = hasKey && !cov.actuals && !cov.forecasts;
-    let solcastReason = 'Not fetched from Solcast for this day yet';
-    if (!hasKey) solcastReason = 'Needs a Solcast API key';
-    else if (outsidePlan) solcastReason = future ? 'Your Solcast plan has no forecasts' : 'Too recent for your Solcast plan';
+    has.wx = Boolean(W && (Object.keys(W.sites ?? {}).length || W.grid?.cells?.length));
+    const wxLoading = Boolean(wx.promise) && !W;
+    const wxReason = wxLoading ? 'Loading weather from Open-Meteo…'
+      : wx.error ? `Weather unavailable: ${wx.error}`
+      : 'No weather for this day';
 
     let outputReason = aemoReason;
-    if (!useAemo && !has.actual && has.forecast) outputReason = 'Forecast only (Solcast estimate)';
+    if (!useAemo && !has.actual && has.forecast) outputReason = 'Forecast only (estimated from Open-Meteo irradiance)';
     let feReason = useAemo ? 'No AEMO unit forecasts for this day' : outputReason;
     if (useAemo && !A.have.forecast) {
       feReason = date >= addDays(today, -1)
@@ -359,16 +360,15 @@ export async function createLiveSource(runtime) {
     const prices = Boolean(A?.have?.dispatch);
 
     let notice = null;
-    if (loading && !has.solcast) {
+    if (loading && !has.wx) {
       notice = {
         kind: 'loading',
         title: `Loading AEMO data for ${fmtDay(date)}`,
         text: 'Unit output, AEMO’s unit forecasts, regional prices and interconnector flows are downloaded from NEMWEB once and cached by server.py. A day’s first load can take up to a minute.',
       };
     } else if (!useAemo && !has.actual && !has.forecast && future) {
-      notice = hasKey && !outsidePlan
-        ? { kind: 'fetch', title: 'A future day', text: 'AEMO data starts as the day does. Solcast irradiance forecasts can be fetched for it; they’re kept in this browser.' }
-        : { kind: hasKey ? 'goto' : 'key', title: 'A future day', text: `AEMO data starts as the day does.${hasKey ? '' : ' Add a Solcast key to see irradiance forecasts for it.'}`, date: today };
+      const more = wxLoading ? ' Loading Open-Meteo’s forecast…' : wx.error ? ` Weather unavailable: ${wx.error}.` : '';
+      notice = { kind: 'goto', title: 'A future day', text: `AEMO data starts as the day does.${more}`, date: today };
     } else if (!useAemo && ae.error && !has.actual) {
       notice = { kind: 'info', title: 'AEMO data unavailable', text: ae.error };
     }
@@ -378,28 +378,31 @@ export async function createLiveSource(runtime) {
       sample: false,
       series,
       market: A ? { regions: A.regions, interconnectors: A.interconnectors } : null,
-      grid: has.solcast ? createSiteGrid(sites, series) : null,
+      grid: W?.grid?.cells?.length ? createWeatherGrid(W.grid, W.step) : null,
       avail: {
         output: has.actual ? OK : no(outputReason),
         forecast_error: has.fe ? OK : no(feReason),
         dollars_lost: has.usd ? OK : no(has.fe ? 'Needs regional prices' : feReason),
-        ghi: has.ghi ? OK : no(solcastReason),
-        weather: has.solcast ? { ok: true, hint: 'Interpolated between sites with Solcast data' } : no(solcastReason),
+        ghi: has.ghi ? OK : no(wxReason),
+        weather: has.wx
+          ? { ok: true, hint: `Open-Meteo, 1° cells over NEM land${W.stale ? '. An older copy: Open-Meteo couldn’t be reached' : ''}` }
+          : no(wxReason),
         prices: prices ? OK : no(aemoReason),
         flows: prices ? OK : no(aemoReason),
         history: useAemo ? OK : no(loading || ae.error || future ? aemoReason : 'Needs AEMO output (SCADA) for this day'),
       },
       predFile,
       sources: {
-        output: useAemo ? 'AEMO SCADA' : has.actual || has.forecast ? 'Estimated from Solcast GHI' : null,
-        forecast: useAemo ? 'AEMO' : 'Solcast',
+        output: useAemo ? 'AEMO SCADA' : has.actual || has.forecast ? 'Estimated from Open-Meteo irradiance' : null,
+        forecast: useAemo ? 'AEMO' : 'Open-Meteo',
       },
       notes: A?.notes ?? [],
       complete: Boolean(A?.complete),
       notice,
-      pending: ae.promise ?? null,
+      // Load the day again when slower data arrives, or a minute after weather failed, to retry it.
+      pending: pendingOf(ae.promise, wx.promise ?? (wx.error ? delay(65e3) : null)),
     };
   }
 
-  return { mode: 'live', store, solcast, loadDay, history: outputs.history };
+  return { mode: 'live', loadDay, history: outputs.history };
 }

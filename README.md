@@ -7,7 +7,7 @@ Needs Python 3.8+ and nothing else (no build step, no packages):
 
 ```sh
 python server.py --demo     # demo dashboard: synthetic sample data, no API calls
-python server.py            # live dashboard: AEMO market data, plus Solcast if you add a key
+python server.py            # live dashboard: AEMO market data and Open-Meteo weather, no keys
 # then open http://localhost:8000   (--port and --host to change)
 ```
 
@@ -22,7 +22,7 @@ If live mode says it can't check NEMWEB's certificate (`CERTIFICATE_VERIFY_FAILE
 | Regional prices, demand, interconnector flows | Synthetic | AEMO dispatch |
 | Modelled $ lost | Synthetic | from the above |
 | Predictability | Entropy of synthetic output (the paper's measures) | Entropy of AEMO SCADA over the preceding weeks (the paper's measures), or your own files |
-| Irradiance and wind | Synthetic, map-wide | Solcast, per site; the map layer is interpolated between sites |
+| Irradiance and wind | Synthetic, map-wide | Open-Meteo, at each site and on 1° cells over NEM land |
 | Where to build | `data/siting.json`, built from Open-Meteo weather | same |
 
 Anything live mode has no data for is greyed out with the reason, and the map says what to do next. `?demo` in the URL forces the demo on a live server. Any plain static host (GitHub Pages, `python -m http.server`) can serve the demo, but not live mode, which needs `server.py`.
@@ -50,42 +50,22 @@ What you can see, and when:
 
 **Modelled $ lost** = |actual − forecast| × 5/60 h × |regional price|, per interval, with the same capped intervals left out. It's a rough measure of the value of the miss, not a settlement amount.
 
-## Live mode: Solcast (optional)
+## Live mode: weather (Open-Meteo)
 
-Solcast adds irradiance and wind speed at each site, for the detail panel and the Sun / Wind map layers. Without AEMO data for a day (a future day, or NEMWEB unreachable), solar output is estimated from Solcast GHI instead.
+Irradiance (GHI) and wind speed at 80 m come from [Open-Meteo](https://open-meteo.com), for each site's detail panel and the Sun / Wind map layers. No key is needed. `server.py` serves a day at `/api/weather?date=YYYY-MM-DD` (see `weather.py`): every site, plus the centre of each 1° cell over NEM land (the cells of the Where to build map), hourly. The page interpolates that to the dashboard's 5-minute intervals.
 
-1. Run `python server.py` and open the page.
-2. Click **Add Solcast key** (top right) and paste your API key. It's saved in this browser's localStorage only.
-3. Pick a date, region and site type. The dialog shows what a fetch will cost before you run it.
+| Day | Open-Meteo API |
+|---|---|
+| The last ~80 days to 15 days ahead | Forecast API |
+| 2017 to ~80 days ago | Historical Forecast API |
 
-The browser can't call Solcast directly (the API sends no CORS headers), so `server.py` proxies `/solcast/data/{live,forecast,historic}/…` to `api.solcast.com.au`. The key travels in the request header; the server neither stores nor logs it. It binds to `127.0.0.1` by default.
+Both give Open-Meteo's "best match" of the national weather models, hourly. (Open-Meteo also serves 15-minute values, but over Australia they're interpolated from the same hourly models and take three times as long to download.) So this is modelled weather, not measured: fine for context on the map, but not satellite-grade. For a day or interval that hasn't happened yet, the values are a forecast, marked "(fc)" in the detail panel.
 
-**Keeping requests down.** Every response is stored in the browser (IndexedDB), and nothing is fetched until you click Fetch:
+**Requests.** Open-Meteo counts each location as one call for up to two weeks of data, so a day is fetched with the rest of its fortnight (counted from 1 Jan 2017): about 550 calls for every site and cell. Fortnights are cached in `cache/weather/` (about 1.3 MB each, gitignored). One that's entirely more than three days in the past is fetched once; a newer one is fetched again when its copy is over 6 hours old. A new fortnight takes 10–20 seconds to load; the free API allows 600 calls a minute, so opening a second new fortnight within the same minute waits for the next one. The free API allows 10,000 calls a day: about 18 new fortnights. If Open-Meteo can't be reached, an older copy is shown if there is one.
 
-| Day | What's requested | Cost |
-|---|---|---|
-| The last 7 days | `live/radiation_and_weather`, 7 days in one call | 1 per site, skipped if fetched in the last 30 min or if the day is already complete |
-| Older than 7 days | `historic/radiation_and_weather`, a 7-day window | 1 per site, once |
-| Today and up to 14 days ahead | `forecast/radiation_and_weather` | 1 per site, skipped if fetched in the last 30 min |
+**Open-Meteo's free API is for non-commercial use only**; commercial use needs one of their paid plans. Its data is CC BY 4.0, credited on the map.
 
-The fetch only covers the selected region's sites of the selected type, and only the parts of the day that aren't stored yet. The dialog shows requests sent today and Solcast's own remaining quota.
-
-**Adapts to your plan.** Solcast plans include different endpoints, e.g. historic only (up to 7 days ago) or live + forecast only. The dashboard learns what the key's plan includes from Solcast's answers, and shows it in the dialog:
-- An endpoint that hasn't worked yet gets one test request before the rest of the batch.
-- A refusal (402/403) marks the endpoint "not in plan". The run carries on with the other endpoints, and later fetches leave the refused one out.
-- Days the plan can't cover are explained on the map and in the dialog, with a button to jump to the latest day it does cover.
-- **Re-check** forgets this, e.g. after upgrading. Changing the key does the same.
-
-A run only stops early if Solcast rejects the key, the request limit is reached, or Solcast can't be reached. `historicLagDays` in `SOLCAST` (default 7) sets where historic data ends.
-
-**Solcast forecasts are stored as snapshots.** Solcast can't serve past forecasts, so each 5-minute interval keeps the latest forecast issued *before* it began. Use **Export JSON** in the dialog to save everything stored, before clearing it or for offline analysis.
-
-Settings live in `SOLCAST` in `js/config.js`:
-- `period` defaults to `PT5M`, to match NEM dispatch intervals; use `PT30M` if your plan rejects it.
-- `outputParameters` sets which Solcast fields are requested.
-- `refetchAfterMin` sets how long fetched data counts as fresh.
-
-The GHI-to-MW estimate (`ghiToMw` in `js/config.js`) is one linear model for every solar farm, so treat estimated output as a rough guide.
+**Without AEMO data** for a day (before NEMWEB's archive, a future day, or NEMWEB unreachable), solar output is estimated from the GHI: an estimated actual for intervals that have passed and a forecast for the rest. The estimate (`ghiToMw` in `js/config.js`) is one linear model for every solar farm, so treat it as a rough guide. Wind farms get no estimate.
 
 ## Predictability
 
@@ -124,7 +104,7 @@ Your choice is remembered in the browser.
 
 **Live mode downloads the window's history.** The page asks `server.py` for each earlier day at `/api/aemo/output?date=`, three at a time, and keeps finished days for the session. Each day comes with AEMO's forecast and the regional prices, for the comparison below. A day not yet cached means downloading its SCADA archive (about 1 MB), AEMO's next-day dispatch file (about 8.5 MB, for the caps and forecasts) and its Public Prices report (about 250 KB; older months come as one archive of about 8 MB). So the first 60-day window downloads roughly 0.5 GB from NEMWEB and takes a few minutes; the sidebar shows progress. After that each new day adds one day, and the cache in `cache/aemo/` grows by about 4 MB per day (about 240 MB for 60 days): per day, `units-` (AEMO's forecasts and caps, 2.2 MB), `output-` (each unit's output, forecast and caps, ready to serve, 1 MB), `scada-` (0.7 MB) and `prices-` (20 KB). Choose a shorter window for a quicker first look.
 
-**What's stored where.** The downloads are stored on disk in `cache/aemo/`, and are never downloaded again once a day is finished. The browser keeps the days it has loaded in memory, not in IndexedDB. Scores aren't saved anywhere: they're computed in the browser and kept in memory for up to 24 finished combinations of day and settings, so a reload computes them again, which takes a second or so once the output is loaded. The only predictability stored as files is your own, in `data/predictability/` (below). Solcast data, which IndexedDB does hold, isn't used for predictability.
+**What's stored where.** The downloads are stored on disk in `cache/aemo/`, and are never downloaded again once a day is finished. The browser keeps the days it has loaded in memory, not in IndexedDB. Scores aren't saved anywhere: they're computed in the browser and kept in memory for up to 24 finished combinations of day and settings, so a reload computes them again, which takes a second or so once the output is loaded. The only predictability stored as files is your own, in `data/predictability/` (below). Weather isn't used for predictability.
 
 **Does it track forecast error?** The **Predictability vs error** panel checks, the way the paper validated its measures. It has one chart per fuel. Each dot is a farm: its score, and its forecast error (mean |actual − forecast| as % of capacity) or its modelled $ lost per MW of capacity per day, over the same window, with capped intervals left out. ρ is the rank (Spearman) correlation; the dashed line is a least-squares fit. Click a dot to select the farm.
 
@@ -200,14 +180,14 @@ Sources and terms: AEMO data is used under AEMO's copyright permissions (see the
 
 - **Map** (MapLibre GL): a navy vector basemap. Solar farms are circles and wind farms diamonds, coloured by the selected metric, with a heatmap glow around them. Hover a site for its numbers; click it for the detail panel.
 - **Map layers** (sidebar):
-  - **Sun / Wind / Off**: irradiance or wind speed. Map-wide in the demo; in live mode, interpolated between sites with Solcast data and fading out away from them.
+  - **Sun / Wind / Off**: irradiance or wind speed. Map-wide in the demo; in live mode, Open-Meteo on 1° cells over NEM land.
   - **HV transmission network**: 110–500 kV lines.
   - **Regional prices**: one card per region with the price (coloured by band: negative, normal, high, extreme) and demand. Click a card to show that region; click it again for all of the NEM.
   - **Interconnector flows**: arrows in the direction of flow, MW, and how close the flow is to its limit. Names show once zoomed in.
   - **Heatmap glow** around sites.
 - **Where to build** (sidebar): Solar / Wind / Off shades the map by the predictability a new farm would have (see Where to build). It replaces the weather layer while it shows; click the map for a spot's score, rank and nearest HV line.
 - **Region and site type**: filter to one region, and to solar, wind or both.
-- **Date**: ‹ and › step a day (or press `[` and `]`); dates run from 2007 (the start of Solcast's history) to a week ahead.
+- **Date**: ‹ and › step a day (or press `[` and `]`); dates run from 2017 (the start of Open-Meteo's weather; AEMO data starts in late 2025) to a week ahead.
 - **Predictability vs error** (sidebar): each farm's predictability against its forecast error or $ lost per MW over the same window, one chart per fuel (see Predictability).
 - **Timeline**: drag across the day's 288 five-minute dispatch intervals (AEST market time), or press play. Total actual vs forecast output is drawn behind the track. Keyboard: ←/→ moves 5 min, Shift+←/→ or PgUp/PgDn moves 1 h, Space plays or pauses.
 - **KPI tiles**: output (with how many units are capped), forecast error, predictability, modelled $ lost (day to now) and price (demand-weighted for the whole NEM), each with a day sparkline. Click a tile to colour the map by that metric.
@@ -218,23 +198,21 @@ Sources and terms: AEMO data is used under AEMO's copyright permissions (see the
 ## Layout
 
 ```
-server.py              local server: --demo or live, AEMO data, Solcast proxy, predictability file list
+server.py              local server: --demo or live, AEMO data, weather, predictability file list
 aemo.py                AEMO NEMWEB downloads, parsing and cache (used by server.py)
+weather.py             Open-Meteo weather downloads and cache (used by server.py)
 tools/build_static.py  builds data/sites.geojson and data/network.geojson
 tools/build_siting.py  builds data/siting.json (Where to build) from Open-Meteo weather
 index.html             page shell
 css/styles.css         theme tokens (light / navy dark) and layout
-js/config.js           market time, regions, interconnectors, metrics, weather layers, colours, Solcast settings
+js/config.js           market time, regions, interconnectors, metrics, weather layers, colours
 js/data.js             demo and live data sources: the one place data comes from
 js/sample.js           SYNTHETIC data generator (deterministic per date); demo only
 js/predictability.js   predictability: the paper's measures over a window of output, and file methods
 js/entropy.js          WPE, PE, SpE, DE and SaE, as the paper's code computes them
-js/sitegrid.js         live weather layer, interpolated between sites
+js/weathergrid.js      live weather: hourly values to 5-minute intervals, and the 1° map layer
 js/siting.js           Where to build: loads data/siting.json, scores a clicked spot, nearest HV line and farm
-js/solcast.js          Solcast client: fetch planning, requests, parsing, merging into storage
-js/store.js            IndexedDB storage for fetched data
 js/sun.js              sun position, for day/night without data
-js/sourcepanel.js      "Solcast data" dialog: key, fetch, usage, stored data
 js/map.js              MapLibre map: weather and Where to build rasters, map-click probe, network, sites, heatmap, price cards, flow arrows, popups
 js/mapstyle.js         basemap style (OpenFreeMap vector tiles) for both themes
 js/timeline.js         draggable timeline with play/pause
@@ -256,7 +234,7 @@ Each source's `loadDay(date, sites)` in `js/data.js` returns one market day:
 |---|---|
 | `series` | `Map<siteId, { actual_mw, forecast_mw, forecast_error, dollars_lost, predictability, ghi, wind, price, curtailed, active }>`. Each is an array of 288 values, one per 5-minute interval. Gaps are `NaN` (`null` for `predictability`). `curtailed` is `1` where dispatch capped the site below its forecast; `active` is `0` when a solar site is in the dark (always `1` for wind). |
 | `market` | `{ regions: { NSW1: { price, demand } }, interconnectors: { "NSW1-QLD1": { flow, export, import } } }` or `null`. Flow > 0 runs from the first region in the id to the second. |
-| `grid` | `{ spec: { west, north, step, nx, ny }, frame(kind, index) }`, or `null` when there's no weather layer. `frame` returns a row-major `Float32Array` (row 0 = north) for `kind` = `irradiance` or `wind`; it may carry `.alpha` (0–1 per cell) to fade the layer out. |
+| `grid` | `{ spec: { west, north, step, nx, ny }, frame(kind, index) }`, or `null` when there's no weather layer. `frame` returns a row-major `Float32Array` (row 0 = north) for `kind` = `irradiance` or `wind`; with `cells: true` (live), the map draws only inside cells that have data. |
 | `avail` | `{ output, forecast_error, dollars_lost, ghi, weather, prices, flows, history }`, each `{ ok, reason? }`. Anything not `ok` is greyed out with its reason. `history` says whether there's measured output for the predictability measures. |
 | `predFile` | `{ methods: { id: { label, description, sites } } }` or `null`: the day's predictability file. |
 | `sources` | `{ output, forecast }`: labels for where the numbers come from. |

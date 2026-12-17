@@ -1,7 +1,7 @@
 import {
   DEFAULT_METRIC, DEFAULT_WEATHER, DEFAULT_INDEX, METRICS, METRIC_FALLBACK, WEATHER, REGIONS, REGION_ORDER, FUELS,
   INTERCONNECTORS, STEPS_PER_DAY, INTERVAL_MIN, fmtClock, fmtMW, fmtPrice, fmtDay, regionShort, isNum, show,
-  todayAEST, addDays, dayStartMs, priceColor, SITING,
+  todayAEST, addDays, priceColor, SITING,
 } from './config.js';
 import { getRuntime, loadSites, loadNetwork, createDemoSource, createLiveSource } from './data.js';
 import {
@@ -13,7 +13,6 @@ import { createMap } from './map.js';
 import { MAP_COLORS } from './mapstyle.js';
 import { createTimeline } from './timeline.js';
 import { rampColors, lineColor, normalise, niceCeil, quantile, colorFor } from './scale.js';
-import { createSourcePanel } from './sourcepanel.js';
 import { loadSiting, scoreAt, capacityFactorAt, shareBelow, nearestLine, nearestSite } from './siting.js';
 import * as ui from './ui.js';
 
@@ -44,7 +43,6 @@ const state = {
 };
 
 let source = null;      // demo or live data source (data.js)
-let panel = null;       // Solcast dialog (live mode)
 let view = null;        // map controller, once the basemap has loaded
 let kpis = null;
 let heatGrid = null;
@@ -582,8 +580,8 @@ function rebuildViews() {
 function renderNotice() {
   const n = state.day?.notice;
   if (!n) { ui.renderMapNotice(null); return; }
-  const action = { key: 'Add Solcast key', fetch: 'Fetch from Solcast…', goto: n.date && `Show ${fmtDay(n.date)}` }[n.kind];
-  ui.renderMapNotice({ ...n, action }, () => (n.kind === 'goto' ? goToDate(n.date) : panel?.open()));
+  const action = n.kind === 'goto' && n.date ? `Show ${fmtDay(n.date)}` : null;
+  ui.renderMapNotice({ ...n, action }, () => goToDate(n.date));
 }
 
 function siteFeatures(i, domain) {
@@ -654,7 +652,8 @@ function renderFrame(isLive = false) {
     const key = weatherShown();
     const w = WEATHER[key];
     const grid = state.day.grid;
-    view.setWeather(w.ramp && grid ? w : null, w.ramp && grid ? grid.frame(key, i) : null, grid?.spec, theme);
+    const cfg = w.ramp && grid ? (grid.cells ? { ...w, cells: true } : w) : null;
+    view.setWeather(cfg, cfg ? grid.frame(key, i) : null, grid?.spec, theme);
     marketFrame(i, theme);
   }
   kpis?.update(i);
@@ -677,16 +676,8 @@ const pred = METRICS.predictability.format;
 const ghi = WEATHER.irradiance.format;
 const windFmt = WEATHER.wind.format;
 
-/** Irradiance, flagged when it comes from the forecast (no estimated actual yet). */
-const ghiText = (S, i) => `${ghi(S.ghi[i])}${S.ghi_is_forecast?.[i] ? ' (fc)' : ''}`;
-
-function issuedText(S, i) {
-  const t = S.forecast_issued?.[i];
-  if (!isNum(t)) return '—';
-  const lead = Math.round((dayStartMs(state.date) + i * INTERVAL_MIN * 60e3 - t) / 60e3);
-  const ago = lead >= 60 ? `${Math.floor(lead / 60)} h ${lead % 60} min` : `${lead} min`;
-  return `${ago} ahead`;
-}
+/** Irradiance, flagged when the interval hasn't happened yet (so it's Open-Meteo's forecast). */
+const ghiText = (S, i) => `${ghi(S.ghi[i])}${S.ghi_is_forecast?.[i] && isNum(S.ghi[i]) ? ' (fc)' : ''}`;
 
 function outputLabels() {
   const src = state.day?.sources?.output;
@@ -718,12 +709,21 @@ function showDetail() {
     { label: `${regionShort(site.region)} price`, value: (i) => show(S.price[i], fmtPrice) },
     { label: '$ lost (interval)', value: (i) => show(S.dollars_lost[i], aud) },
     site.fuel === 'wind'
-      ? { label: live() ? 'Wind (10 m)' : 'Wind', value: (i) => windFmt(S.wind[i]) }
+      ? { label: live() ? 'Wind (80 m)' : 'Wind', value: (i) => windFmt(S.wind[i]) }
       : { label: 'Irradiance', value: (i) => (live() ? ghiText(S, i) : ghi(S.ghi[i])) },
   ];
   if (aemo) stats.push({ label: 'Dispatch cap', value: (i) => (S.curtailed[i] ? 'Below forecast' : 'None') });
-  else if (live()) stats.push({ label: 'Forecast issued', value: (i) => issuedText(S, i) });
-  else stats.push({ label: '$ lost (day to now)', value: (i) => { let c = 0; for (let k = 0; k <= i; k++) c += S.dollars_lost[k]; return aud(c); } });
+  else {
+    stats.push({
+      label: '$ lost (day to now)',
+      value: (i) => {
+        let c = 0;
+        let n = 0;
+        for (let k = 0; k <= i; k++) if (isNum(S.dollars_lost[k])) { c += S.dollars_lost[k]; n++; }
+        return n ? aud(c) : '—';
+      },
+    });
+  }
   let total = 0;
   let any = false;
   for (const v of S.dollars_lost) if (isNum(v)) { total += v; any = true; }
@@ -761,7 +761,7 @@ function popupHtml(id) {
     ${row(labels.forecast, fmtMW(S.forecast_mw[i]))}
     ${row(`${regionShort(s.region)} price`, show(S.price[i], fmtPrice))}
     ${s.fuel === 'wind'
-    ? row(live() ? 'Wind (10 m)' : 'Wind', windFmt(S.wind[i]))
+    ? row(live() ? 'Wind (80 m)' : 'Wind', windFmt(S.wind[i]))
     : row('Irradiance', live() ? ghiText(S, i) : ghi(S.ghi[i]))}`;
 }
 
@@ -922,8 +922,9 @@ function setFuel(f) {
   renderFrame(false);
 }
 
-// Dates the date box accepts: from 2007 (the start of Solcast's history) to a week ahead (forecasts).
-const FIRST_DATE = '2007-01-01';
+// Dates the date box accepts: from 2017 (the start of Open-Meteo's weather; AEMO's archive starts in
+// late 2025) to a week ahead (forecasts).
+const FIRST_DATE = '2017-01-01';
 const dateLimits = () => ({ min: FIRST_DATE, max: addDays(todayAEST(), 7) });
 const clampDate = (d) => { const { min, max } = dateLimits(); return d < min ? min : d > max ? max : d; };
 let dateTimer = 0;
@@ -967,7 +968,7 @@ function renderNote() {
   }
   const notes = state.day?.notes?.length ? ` ${state.day.notes.join(' ')}` : '';
   ui.setNote('Live: unit output (SCADA), AEMO’s unit forecasts (UIGF), regional prices and interconnector flows from AEMO NEMWEB; '
-    + `irradiance and wind at sites from Solcast once fetched.${notes}${missing}`);
+    + `irradiance and wind (80 m) from Open-Meteo.${notes}${missing}`);
 }
 
 async function loadDayData() {
@@ -993,7 +994,7 @@ async function boot() {
   const runtime = await getRuntime();
   state.mode = runtime.mode;
   loadPredChoice();
-  source = state.mode === 'live' ? await createLiveSource(runtime) : createDemoSource();
+  source = state.mode === 'live' ? await createLiveSource() : createDemoSource();
   document.body.dataset.mode = state.mode;
 
   ui.renderRegionSelect(state.region, setRegion);
@@ -1071,24 +1072,13 @@ async function boot() {
   pill.hidden = !(state.mode === 'demo' || meta.sample);
   pill.textContent = state.mode === 'demo' ? 'Demo · synthetic data' : 'Placeholder sites';
   pill.title = state.mode === 'demo'
-    ? 'Synthetic weather, output, forecasts, prices and flows. Run server.py without --demo for live AEMO and Solcast data.'
+    ? 'Synthetic weather, output, forecasts, prices and flows. Run server.py without --demo for live AEMO and Open-Meteo data.'
     : 'data/sites.geojson holds placeholder sites.';
 
   if (state.mode === 'demo' && !runtime.server) {
     ui.setNote('Served without server.py, so only the demo is available.');
   }
   if (live()) {
-    panel = createSourcePanel({
-      source,
-      getContext: () => ({
-        date: state.date,
-        regionLabel: `${REGIONS[state.region].label}${state.fuel === 'all' ? '' : ` · ${FUELS[state.fuel].label.toLowerCase()}`}`,
-        sites: visibleSites(),
-        hasPredictabilityFile: Boolean(state.day?.predFile),
-        goToDate,
-      }),
-      onDataChanged: loadDayData,
-    });
     // Today's data grows every 5 minutes; keep it current while the page is open.
     setInterval(() => { if (state.date === todayAEST() && !document.hidden) loadDayData(); }, 5 * 60e3);
   }

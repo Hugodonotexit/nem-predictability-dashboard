@@ -171,25 +171,6 @@ button, select, input { font: inherit; color: inherit; }
 }
 .icon-btn:hover { background: var(--accent-wash); }
 
-.source-btn {
-  height: 34px; padding: 0 12px 0 10px;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 12.5px; font-weight: 500; white-space: nowrap;
-  cursor: pointer;
-}
-.source-btn[hidden] { display: none; }
-.source-btn:hover { background: var(--accent-wash); }
-.source-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
-.source-btn[data-state="nokey"] { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
-.source-btn[data-state="nokey"] .source-dot { background: var(--accent); }
-.source-btn[data-state="ok"] .source-dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-.source-btn[data-state="busy"] .source-dot { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
-.source-btn[data-state="error"] .source-dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-@keyframes pulse { 50% { opacity: 0.3; } }
-
 .btn {
   height: 34px; padding: 0 14px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -777,73 +758,6 @@ button, select, input { font: inherit; color: inherit; }
 
 .footnote { margin: 0; color: var(--text-3); font-size: 11.5px; }
 
-/* ---------- Solcast dialog ---------- */
-.dialog {
-  width: min(560px, calc(100vw - 24px));
-  max-height: calc(100vh - 48px);
-  padding: 0;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-}
-.dialog::backdrop { background: rgba(2, 6, 16, 0.55); backdrop-filter: blur(3px); }
-.dlg { padding: 20px 22px 22px; }
-.dlg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
-.dlg-title { font-size: 17px; text-transform: none; letter-spacing: -0.01em; color: var(--text); margin: 0; }
-.dlg-lead { margin: 4px 0 0; color: var(--text-2); font-size: 13px; }
-.dlg-sec { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--border); }
-.dlg-sec h3 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); }
-.h3-aside { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text-3); }
-.dlg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.dlg-note { margin: 8px 0 0; font-size: 12px; color: var(--text-2); }
-.dlg-note code { font-size: 11.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
-.dlg-warn { color: var(--danger); }
-.dlg-warn[hidden] { display: none; }
-.key-row { display: flex; gap: 8px; }
-.key-row input {
-  flex: 1; min-width: 0; height: 34px; padding: 0 10px;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-}
-.key-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.plan { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.plan li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--surface-2); }
-.plan li + li { border-top: 1px solid var(--border); }
-.plan li small { margin-left: 8px; color: var(--text-3); }
-.plan li b { font-variant-numeric: tabular-nums; }
-.plan-empty span { color: var(--text-3); }
-.dlg-notes { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--text-2); }
-.dlg-notes:empty { display: none; }
-.fetch-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.progress { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
-.progress[hidden] { display: none; }
-.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
-.fetch-result p { margin: 10px 0 0; font-size: 12.5px; }
-.errors { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--danger); }
-.kv { margin: 0; display: grid; gap: 6px; }
-.kv > div { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; }
-.kv dt { color: var(--text-2); }
-.kv dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.btn-row { display: flex; gap: 8px; margin-top: 12px; }
-.access { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; }
-.access[hidden] { display: none; }
-.access-label { color: var(--text-2); margin-right: 2px; }
-.access-hint { color: var(--text-3); }
-.chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 9px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--surface-2);
-  color: var(--text-2);
-}
-.chip i { font-style: normal; font-weight: 700; font-size: 11px; }
-.chip-ok { color: var(--text); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
-.chip-ok i { color: var(--ok); }
-.chip-denied { color: var(--text-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-3) 60%, transparent); }
-.chip-denied i { color: var(--text-3); }
-.linkish { background: none; border: 0; padding: 2px 4px; color: var(--accent); font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.dlg-notes .note-action { list-style: none; margin: 8px 0 0 -18px; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .layout { grid-template-columns: 300px minmax(0, 1fr); }
@@ -880,8 +794,5 @@ button, select, input { font: inherit; color: inherit; }
   .tl-controls { justify-content: flex-start; }
   .tl-speed { margin-left: auto; }
 
-  .source-btn { flex: none; width: 34px; padding: 0; justify-content: center; }
-  .source-label { display: none; }
-  .dlg-cols { grid-template-columns: 1fr; }
   .detail { top: auto; left: 8px; right: 8px; bottom: calc(var(--tl-h) + 16px); width: auto; max-width: none; max-height: 52%; }
 }

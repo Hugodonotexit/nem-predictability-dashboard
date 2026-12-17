@@ -43,7 +43,7 @@ export function createMap(container, { theme, padding, onSelect, onRegion }) {
     map.addControl(new maplibregl.AttributionControl({
       compact: true,
       customAttribution: 'Market data: <a href="https://nemweb.com.au" target="_blank">AEMO</a> · Network: <a href="https://www.ga.gov.au" target="_blank">Geoscience Australia</a>'
-        + ' · Where to build: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> (CC BY 4.0), Himawari (JMA), ERA5 (Copernicus)',
+        + ' · Weather and Where to build: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> (CC BY 4.0), Himawari (JMA), ERA5 (Copernicus)',
     }), 'top-right');
     // Start collapsed (the "i" button opens it); expanded it covers the top of the map.
     map.once('idle', () => container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));

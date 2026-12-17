@@ -2,24 +2,22 @@
 """Serve the NEM predictability dashboard.
 
     python server.py --demo     demo dashboard on synthetic sample data (no API calls)
-    python server.py            live dashboard: AEMO market data, plus Solcast if you add a key
+    python server.py            live dashboard: AEMO market data and Open-Meteo weather (no keys)
 
 Live mode serves AEMO data for a market day at /api/aemo/day?date=YYYY-MM-DD (prices,
 demand, interconnector flows, unit output and AEMO's unit forecasts), downloaded from
-NEMWEB on first use and cached in cache/aemo/ (see aemo.py).
+NEMWEB on first use and cached in cache/aemo/ (see aemo.py), and the day's weather from
+Open-Meteo, cached in cache/weather/ (see weather.py).
 
-It also proxies /solcast/* to api.solcast.com.au, because the Solcast API doesn't
-allow requests straight from a browser (no CORS). The API key is entered in the
-dashboard, kept in that browser, and sent with each request in the Authorization
-header. This server passes it on and never stores or logs it.
-
-/api/config          {"mode": "demo" | "live", "solcastProxy": "/solcast" | null, "aemo": bool}
+/api/config          {"mode": "demo" | "live", "aemo": bool}
 /api/predictability  {"dates": [...]}: days with data/predictability/YYYY-MM-DD.json
 /api/aemo/day        one market day of AEMO data, see aemo.py
 /api/aemo/output     one day of each site's output, the intervals dispatch capped it, AEMO's
                      forecast for it and regional prices: the history the predictability
                      measures and their forecast-error comparison run over (the page fetches
                      the weeks before the day it shows)
+/api/weather         one day of irradiance and wind at each site and over a 1° grid of NEM land,
+                     hourly, from Open-Meteo (see weather_day below)
 
 Standard library only; Python 3.8+. If certifi is installed, its root certificates are
 trusted as well as the system's (see aemo.ssl_context).
@@ -32,24 +30,23 @@ import json
 import os
 import re
 import sys
-import urllib.error
 import urllib.parse
-import urllib.request
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import aemo
+import weather
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SOLCAST_BASE = 'https://api.solcast.com.au'
-PROXY_PREFIX = '/solcast/'
-PROXY_PATHS = ('data/live/', 'data/forecast/', 'data/historic/')
-PASS_HEADERS = ('Content-Type', 'x-rate-limit', 'x-rate-limit-remaining', 'x-rate-limit-reset')
 PRED_DIR = os.path.join(ROOT, 'data', 'predictability')
 DATE_FILE = re.compile(r'\d{4}-\d{2}-\d{2}\.json')
 DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
 SITES_FILE = os.path.join(ROOT, 'data', 'sites.geojson')
+SITING_FILE = os.path.join(ROOT, 'data', 'siting.json')
 AEMO = aemo.Aemo(os.path.join(ROOT, 'cache', 'aemo'))
+WEATHER = weather.Weather(os.path.join(ROOT, 'cache', 'weather'))
+# The weather layer's grid: 1° cells, centred on the same points as the Where to build grid.
+WEATHER_GRID = {'west': 129.5, 'north': -10.5, 'step': 1.0, 'nx': 25, 'ny': 34}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -60,56 +57,21 @@ class Handler(SimpleHTTPRequestHandler):
         if path == '/api/config':
             return self.send_json(200, {
                 'mode': self.mode,
-                'solcastProxy': PROXY_PREFIX.rstrip('/') if self.mode == 'live' else None,
                 'aemo': self.mode == 'live',
             })
         if path == '/api/predictability':
             return self.send_json(200, {'dates': predictability_dates()})
-        if path in ('/api/aemo/day', '/api/aemo/output'):
+        if path in ('/api/aemo/day', '/api/aemo/output', '/api/weather'):
             if self.mode != 'live':
                 return self.send_json(404, {'error': 'Demo mode makes no API calls.'})
+            if path == '/api/weather':
+                return self.weather_day()
             return self.aemo_day() if path == '/api/aemo/day' else self.aemo_output()
-        if path.startswith(PROXY_PREFIX):
-            if self.mode != 'live':
-                return self.send_json(404, {'error': 'Demo mode makes no API calls.'})
-            return self.proxy_solcast()
         # Don't serve dotfiles (.git, .env, ...) or the download cache.
         parts = [part for part in path.split('/') if part]
         if any(part.startswith('.') for part in parts) or parts[:1] == ['cache']:
             return self.send_json(404, {'error': 'Not found'})
         return super().do_GET()
-
-    def proxy_solcast(self):
-        url = urllib.parse.urlsplit(self.path)
-        rest = url.path[len(PROXY_PREFIX):]
-        if not rest.startswith(PROXY_PATHS) or '..' in rest:
-            return self.send_json(404, {'error': 'Not a proxied Solcast endpoint'})
-        auth = self.headers.get('Authorization')
-        if not auth:
-            return self.send_json(401, {'error': 'Missing Solcast API key'})
-
-        upstream = f'{SOLCAST_BASE}/{rest}' + (f'?{url.query}' if url.query else '')
-        req = urllib.request.Request(upstream, headers={
-            'Authorization': auth,
-            'Accept': 'application/json',
-            'User-Agent': 'nem-predictability-dashboard',
-        })
-        try:
-            with aemo.urlopen(req, 90) as res:
-                status, headers, body = res.status, res.headers, res.read()
-        except urllib.error.HTTPError as err:
-            status, headers, body = err.code, err.headers, err.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as err:
-            reason = getattr(err, 'reason', err)
-            return self.send_json(502, {'error': f'Could not reach Solcast: {reason}'})
-
-        self.send_response(status)
-        for name in PASS_HEADERS:
-            if headers.get(name):
-                self.send_header(name, headers[name])
-        self.send_header('Content-Length', str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
 
     def date_param(self):
         """?date=YYYY-MM-DD if it's a real date from 2000 on (AEMO's archive is far shorter), else None."""
@@ -152,6 +114,45 @@ class Handler(SimpleHTTPRequestHandler):
             'forecast': forecast, 'price': price,
         })
 
+    def weather_day(self):
+        """Irradiance (W/m²) and wind at 80 m (m/s) for a market day, from Open-Meteo:
+        {"date", "source", "final", "fetched", "stale"?, "step": 60,
+         "sites": {site id: {"ghi": [24], "wind": [24]}},
+         "grid": {"spec": {west, north, step, nx, ny}, "cells": [[ix, iy], ...],
+                  "ghi": [[24], ...], "wind": [[24], ...]}}   (one list per cell, in order)
+        Value k is at 00:00 + k × step min AEST; ghi is the mean over the step up to then."""
+        date = self.date_param()
+        if not date:
+            return self.send_json(400, {'error': 'Expected ?date=YYYY-MM-DD, from 2000 on'})
+        g = WEATHER_GRID
+        key = lambda lon, lat: f'{lon:.2f},{lat:.2f}'
+        site_keys = {sid: key(*ll) for sid, ll in load_sites()['points'].items()}
+        cells = [(ix, iy, key(g['west'] + ix * g['step'], g['north'] - iy * g['step'])) for ix, iy in weather_cells()]
+        points = {}
+        for sid, ll in load_sites()['points'].items():
+            points[site_keys[sid]] = (site_keys[sid], *ll)
+        for ix, iy, k in cells:
+            points[k] = (k, g['west'] + ix * g['step'], g['north'] - iy * g['step'])
+        try:
+            data = WEATHER.day(date, list(points.values()))
+        except weather.WeatherError as err:
+            self.log_message('weather %s: %s', date, err)
+            return self.send_json(502, {'error': str(err)})
+        v = data['values']
+        cells = [c for c in cells if c[2] in v]
+        body = {
+            'date': date, 'source': data['source'], 'final': data['final'], 'fetched': data['fetched'],
+            'step': data['step'],
+            'sites': {sid: v[k] for sid, k in site_keys.items() if k in v},
+            'grid': {
+                'spec': g, 'cells': [[ix, iy] for ix, iy, _ in cells],
+                'ghi': [v[k]['ghi'] for _, _, k in cells], 'wind': [v[k]['wind'] for _, _, k in cells],
+            },
+        }
+        if data.get('stale'):
+            body['stale'] = True
+        return self.send_json(200, body)
+
     def send_json(self, status, obj):
         body = json.dumps(obj, separators=(',', ':')).encode()
         zipped = len(body) > 2048 and 'gzip' in self.headers.get('Accept-Encoding', '')
@@ -171,7 +172,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-_sites = {'mtime': None, 'duids': [], 'groups': {}}
+_sites = {'mtime': None, 'duids': [], 'groups': {}, 'points': {}}
 
 
 def load_sites():
@@ -180,16 +181,60 @@ def load_sites():
         if mtime != _sites['mtime']:
             with open(SITES_FILE, encoding='utf-8') as f:
                 feats = json.load(f)['features']
-            groups = {}
+            groups, points = {}, {}
             for ft in feats:
                 p = ft['properties']
                 duids = [d for d in (p.get('duids') or [p.get('duid')]) if d]
                 if p.get('id') and duids:
                     groups[p['id']] = duids
-            _sites.update(mtime=mtime, groups=groups, duids=sorted({d for ds in groups.values() for d in ds}))
+                if p.get('id') and (ft.get('geometry') or {}).get('type') == 'Point':
+                    lon, lat = ft['geometry']['coordinates'][:2]
+                    points[p['id']] = (float(lon), float(lat))
+            _sites.update(mtime=mtime, groups=groups, points=points,
+                          duids=sorted({d for ds in groups.values() for d in ds}))
     except (OSError, ValueError, KeyError):
         pass
     return _sites
+
+
+_cells = {'key': None, 'cells': []}
+
+
+def weather_cells():
+    """[(ix, iy)]: the cells of WEATHER_GRID over NEM land, i.e. holding a Where to build score in
+    data/siting.json (whatever that file's grid step); without that file, cells within 1.5° of a site."""
+    g = WEATHER_GRID
+    try:
+        mtime = os.path.getmtime(SITING_FILE)
+    except OSError:
+        mtime = None
+    key = (mtime, _sites['mtime'])
+    if key == _cells['key']:
+        return _cells['cells']
+    wanted = set()
+    try:
+        with open(SITING_FILE, encoding='utf-8') as f:
+            raw = json.load(f)
+        sg = raw['grid']
+        kinds = [k for k in ('solar', 'wind') if isinstance(raw.get(k), dict)]
+        for iy in range(sg['ny']):
+            for ix in range(sg['nx']):
+                i = iy * sg['nx'] + ix
+                if any(raw[k]['values'][i] is not None for k in kinds):
+                    lon, lat = sg['west'] + ix * sg['step'], sg['north'] - iy * sg['step']
+                    cx = round((lon - g['west']) / g['step'])
+                    cy = round((g['north'] - lat) / g['step'])
+                    if 0 <= cx < g['nx'] and 0 <= cy < g['ny']:
+                        wanted.add((cx, cy))
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        for lon, lat in load_sites()['points'].values():
+            for iy in range(g['ny']):
+                for ix in range(g['nx']):
+                    if (abs(g['west'] + ix * g['step'] - lon) <= 1.5
+                            and abs(g['north'] - iy * g['step'] - lat) <= 1.5):
+                        wanted.add((ix, iy))
+    _cells.update(key=key, cells=sorted(wanted, key=lambda c: (c[1], c[0])))
+    return _cells['cells']
 
 
 def site_duids():

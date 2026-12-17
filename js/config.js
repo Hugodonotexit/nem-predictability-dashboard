@@ -126,29 +126,13 @@ export const DEFAULT_METRIC = 'forecast_error';
 export const METRIC_FALLBACK = ['forecast_error', 'ghi', 'predictability', 'dollars_lost'];
 
 /**
- * Rough PV conversion used for both actual and forecast output until metered
- * (AEMO SCADA) actuals are wired in: linear in GHI, clipped at capacity.
+ * Rough PV conversion, for solar output on days without AEMO data (before NEMWEB's archive, a
+ * future day, or NEMWEB unreachable): linear in GHI, clipped at capacity.
  */
 export const ghiToMw = (ghi, capacityMw) => capacityMw * Math.min(1, Math.max(0, ghi) * 0.00095);
 
-// Solcast API (live mode). Requests go through server.py's /solcast proxy.
-export const SOLCAST = {
-  // 5-minute periods match NEM dispatch intervals. Use 'PT30M' if your plan rejects PT5M.
-  period: 'PT5M',
-  // Fetched in one call per site per endpoint; all are stored.
-  outputParameters: ['ghi', 'clearsky_ghi', 'cloud_opacity', 'wind_speed_10m'],
-  liveHours: 168,            // the live endpoint covers the past 7 days
-  historicDays: 7,           // days per historic call, around the selected day (max 31)
-  historicLagDays: 7,        // historic plans end this many days ago; the live endpoint covers the rest
-  maxForecastHours: 336,     // 14 days
-  minForecastHours: 48,
-  refetchAfterMin: 30,       // don't re-request a site's live/forecast data younger than this
-  concurrency: 3,
-};
-
 // Gridded weather layers, drawn over land beneath the sites.
 // alpha = [at low, at high]; opacity reaches the high value at `knee` (0..1) of the domain.
-// `field` is the site series that live mode interpolates between sites.
 export const WEATHER = {
   irradiance: {
     label: 'Sun',
@@ -157,7 +141,6 @@ export const WEATHER = {
     domain: [0, 1050],
     alpha: [0, 0.5],
     knee: 0.6,
-    field: 'ghi',
     format: (v) => show(v, (x) => `${Math.round(x)} W/m²`),
   },
   wind: {
@@ -167,7 +150,6 @@ export const WEATHER = {
     domain: [0, 16],
     alpha: [0.04, 0.6],
     knee: 0.6,
-    field: 'wind',
     format: (v) => show(v, (x) => `${x.toFixed(1)} m/s`),
   },
   none: { label: 'Off' },
