@@ -1,6 +1,10 @@
 # nem-predictability-dashboard
 Dashboard of forecast error, predictability and modelled $ lost for NEM solar and wind farms, over a map with the high-voltage network, regional prices and interconnector flows.
 
+Predictability is measured with the method of Karimi-Arpanahi, Pourmousavi & Mahdavi (2023) (see [Predictability](#predictability)).
+
+**Acknowledgement.** Many thanks to Dr Ali Pourmousavi, one of the paper's authors, for supervising this project. His guidance shaped it from the start, and it builds directly on his work.
+
 ## Running locally
 
 Needs Python 3.8+ and nothing else (no build step, no packages):
